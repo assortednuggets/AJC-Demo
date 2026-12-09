@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adrian Cole — Interactive Demos: LoRA, Hybrid RAG, Fine-Tuning, LSTM &amp; Geospatial AI</title>
+  <link rel="stylesheet" href="css/portfolio.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>ADRIAN <strong>COLE</strong></span>
+        <span class="logo-tag">AI, LoRA/RAG &amp; Geospatial Demos</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#loracle-demo">01 LoRAcle Studio</a>
+        <a href="#uk-lstm-demo">02 UK LSTM</a>
+        <a href="#scs-demo">03 SCS Runoff</a>
+        <a href="#debris-flow">04 Debris Flow</a>
+        <a href="#peatland">05 Peatland OPTRAM</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-kicker">HYBRID RAG &amp; LoRA FINE-TUNING • NEURAL LSTM • GEOSPATIAL &amp; HYDROLOGIC AI</div>
+      <h1>Interactive Showcase: Hybrid RAG, LoRA Fine-Tuning, LSTM &amp; Geospatial AI</h1>
+      <p class="hero-lead">
+        Click any project below to launch the live browser simulation or explore high-resolution
+        remote-sensing outputs. Built with LoRAcle Studio (Hybrid Full-Text + Vector RAG &amp; Apple MLX LoRA),
+        NeuralHydrology LSTM (ONNX Web), Python, NRCS TR-55/NEH-630, Debris-Flow Hazard Modeling, and Sentinel-2 OPTRAM.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-pill"><strong>5</strong> Interactive Case Studies</div>
+        <div class="metric-pill"><strong>4</strong> Live Interactive Web Models</div>
+        <div class="metric-pill"><strong>200</strong> UK Catchments (ONNX LSTM)</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container showcase-list">
+    <!-- 01: LoRAcle STUDIO DEMO -->
+    <article id="loracle-demo" class="project-card">
+      <a class="card-media" href="demos/loracle/index.html" aria-label="Launch LoRAcle Studio Interactive Hybrid RAG and LoRA Demo">
+        <img src="assets/previews/loracle_preview.svg" alt="LoRAcle Studio — Full-Text & Vector RAG, Smart Ingestion & Local LoRA Fine-Tuning" loading="eager" />
+        <div class="media-overlay">
+          <span class="play-pill">▶ Launch Live LoRAcle Studio Demo</span>
+        </div>
+        <span class="card-badge badge-live">LIVE RAG + LoRA DEMO</span>
+      </a>
+      <div class="card-body">
+        <div class="card-index">01 / HYBRID FULL-TEXT &amp; VECTOR RAG + LoRA</div>
+        <h2>LoRAcle Studio — Full-Text &amp; Vector RAG, Smart Ingestion &amp; Local LoRA Fine-Tuning</h2>
+        <p>
+          Desktop-first AI reference studio combining SQLite FTS5 (BM25 exact keyword/formula search),
+          LanceDB vector embeddings, parent-section full-text expansion, and one-click Apple MLX LoRA
+          fine-tuning — with a top-bar toggle between 100% offline local mode (Ollama / LM Studio / MLX)
+          and Hybrid Google Gemini API mode. Explore live hybrid search, 2D PCA embeddings, and Vertex AI /
+          MLX dataset export over a 751-page European ritual plants compendium.
+        </p>
+        <div class="stat-strip">
+          <div><span>Indexed Corpus</span><strong>751 Pages • 352k Words</strong></div>
+          <div><span>Retrieval Engine</span><strong>BM25 + Vector RRF</strong></div>
+          <div><span>Fine-Tuning</span><strong>Apple MLX + Vertex JSONL</strong></div>
+        </div>
+        <div class="tech-tags">
+          <span>SQLite FTS5 + LanceDB</span>
+          <span>Apple MLX LoRA</span>
+          <span>Ollama &amp; Gemini API</span>
+          <span>Smart PDF/OCR Intake</span>
+          <span>Streamlit DS Lab</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="demos/loracle/index.html">Launch Interactive Demo →</a>
+          <a class="btn" href="https://github.com/assortednuggets/LoRAcle-Studio" target="_blank" rel="noreferrer">View GitHub →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02: UK NEURALHYDROLOGY LSTM DEMO -->
+    <article id="uk-lstm-demo" class="project-card">
+      <a class="card-media" href="demos/uk-lstm/index.html" aria-label="Launch UK Catchment LSTM Rainfall-Runoff Simulator">
+        <img src="assets/previews/uk_lstm_preview.png" alt="UK Catchment LSTM Rainfall-Runoff Simulator with ONNX Live Scenario and WFD Overlay" loading="lazy" />
+        <div class="media-overlay">
+          <span class="play-pill">▶ Launch Live ONNX LSTM Demo</span>
+        </div>
+        <span class="card-badge badge-live">LIVE ONNX AI DEMO</span>
+      </a>
+      <div class="card-body">
+        <div class="card-index">02 / UK DEEP LEARNING HYDROLOGY</div>
+        <h2>UK Catchment LSTM Rainfall-Runoff Simulator (CAMELS-GB v2)</h2>
+        <p>
+          Regional NeuralHydrology CudaLSTM trained across 200 diverse Great Britain catchments (1990–2010 train,
+          2015–2022 held-out test) and exported to a 332 KB client-side ONNX model. Click any catchment on the map,
+          perturb rainfall, temperature, PET, or urbanization to run real LSTM inference in ~18 ms in your browser,
+          and overlay live DEFRA WFD Cycle 3 waterbodies and Environment Agency hydrology telemetry.
+        </p>
+        <div class="stat-strip">
+          <div><span>Basin Coverage</span><strong>200 UK Catchments</strong></div>
+          <div><span>Median Test Skill</span><strong>NSE 0.881 • r 0.949</strong></div>
+          <div><span>Browser Inference</span><strong>~18 ms (ONNX Web)</strong></div>
+        </div>
+        <div class="tech-tags">
+          <span>NeuralHydrology LSTM</span>
+          <span>CAMELS-GB v2</span>
+          <span>ONNX Runtime Web</span>
+          <span>DEFRA WFD &amp; EA APIs</span>
+          <span>Leaflet + Chart.js</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="demos/uk-lstm/index.html">Launch Interactive Demo →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03: NRCS SCS CURVE NUMBER DEMO -->
+    <article id="scs-demo" class="project-card">
+      <a class="card-media" href="demos/scs/index.html" aria-label="Launch NRCS SCS Curve Number Interactive Demo">
+        <img src="assets/previews/scs_preview.png" alt="NRCS SCS Weighted-Q Hydrograph and CN Change Map" loading="lazy" />
+        <div class="media-overlay">
+          <span class="play-pill">▶ Launch Interactive Google-Map Demo</span>
+        </div>
+        <span class="card-badge badge-live">LIVE INTERACTIVE DEMO</span>
+      </a>
+      <div class="card-body">
+        <div class="card-index">03 / LAND-USE CHANGE HYDROLOGY</div>
+        <h2>NRCS SCS Curve Number (Weighted-Q) Runoff Simulator</h2>
+        <p>
+          Grid-based per-cell SCS runoff and 33-point NRCS Dimensionless Unit Hydrograph simulator across
+          all 7 Dungeness River HUC12 watersheds. Click any watershed or pixel on Google Maps, toggle
+          commercial clearcut parcels, or draw your own land-use change polygon to watch soil-aware
+          Curve Numbers, peak discharge, and runoff volume update live in under 5 ms.
+        </p>
+        <div class="stat-strip">
+          <div><span>Basin Coverage</span><strong>7 HUC12s (514 km²)</strong></div>
+          <div><span>Clearcut Peak Shift</span><strong>+62% to +95% Qp</strong></div>
+          <div><span>Mass Conservation</span><strong>100.00% Exact</strong></div>
+        </div>
+        <div class="tech-tags">
+          <span>Weighted-Q SCS</span>
+          <span>Google Maps</span>
+          <span>Soil-Aware HSG A–D</span>
+          <span>NRCS Type IA–III</span>
+          <span>Live Polygon Drawing</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="demos/scs/index.html">Launch Interactive Demo →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04: DEBRIS FLOW DEMO -->
+    <article id="debris-flow" class="project-card">
+      <a class="card-media" href="debris-flow.html" aria-label="Launch Dungeness Post-Fire Debris Flow Dashboard">
+        <img src="assets/previews/debris_flow_preview.png" alt="Dungeness Post-Fire Debris Flow Hazard Map" loading="lazy" />
+        <div class="media-overlay">
+          <span class="play-pill">▶ Launch Interactive Hazard Dashboard</span>
+        </div>
+        <span class="card-badge badge-live">LIVE INTERACTIVE DEMO</span>
+      </a>
+      <div class="card-body">
+        <div class="card-index">04 / POST-FIRE GEOMORPHIC HAZARDS</div>
+        <h2>Post-Fire Debris Flow Hazard Assessment</h2>
+        <p>
+          Interactive debris-flow likelihood, sediment volume, and combined hazard dashboard for the
+          Dungeness watershed. Explore basin-level and channel-segment hazard classifications, inspect
+          pour-point outlets, and evaluate rainfall-triggered debris-flow risk across steep Olympic
+          Peninsula terrain.
+        </p>
+        <div class="stat-strip">
+          <div><span>Peak Probability</span><strong>Up to 94.1%</strong></div>
+          <div><span>Max Sediment Vol</span><strong>27,556 m³</strong></div>
+          <div><span>Hazard Tiers</span><strong>Class 1 – 3 Mapped</strong></div>
+        </div>
+        <div class="tech-tags">
+          <span>Dungeness Watershed</span>
+          <span>Debris-Flow Likelihood</span>
+          <span>Sediment Volume</span>
+          <span>Interactive GIS Dashboard</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="debris-flow.html">Launch Interactive Demo →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05: PEATLAND RESTORATION PICTURES -->
+    <article id="peatland" class="project-card">
+      <a class="card-media" href="peatland.html" aria-label="Explore Peatland Restoration OPTRAM Image Gallery">
+        <img src="assets/peatland/thumbs/04_soil_moisture_change_map.jpg" alt="Peatland Restoration OPTRAM Soil Moisture Change Map" loading="lazy" />
+        <div class="media-overlay">
+          <span class="play-pill">⤢ Open High-Resolution Image Gallery (9 Maps)</span>
+        </div>
+        <span class="card-badge badge-gallery">STATIC IMAGE GALLERY</span>
+      </a>
+      <div class="card-body">
+        <div class="card-index">05 / SATELLITE WETLAND MONITORING</div>
+        <h2>Peatland Restoration Soil Moisture Monitoring (OPTRAM)</h2>
+        <p>
+          Multi-year (2018–2024) optical trapezoid (OPTRAM) remote-sensing assessment tracking surface
+          soil moisture recovery across peatland restoration zones. Includes calibrated trapezoid models,
+          satellite-vs-moisture progression grids, spatial change maps, and summer zoomed time-series
+          diagnostics across 79 Sentinel-2 scenes.
+        </p>
+        <div class="stat-strip">
+          <div><span>Monitoring Span</span><strong>2018 – 2024 (7 yrs)</strong></div>
+          <div><span>Satellite Scenes</span><strong>79 Sentinel-2</strong></div>
+          <div><span>Visual Outputs</span><strong>9 High-Res Maps</strong></div>
+        </div>
+        <div class="mini-thumbs">
+          <a href="peatland.html#img-0" title="OPTRAM Trapezoid Model"><img src="assets/peatland/thumbs/01_trapezoid_model_corrected.jpg" alt="Trapezoid Model" loading="lazy" /></a>
+          <a href="peatland.html#img-1" title="Soil Moisture Progression"><img src="assets/peatland/thumbs/02_soil_moisture_progression_grid.jpg" alt="Moisture Progression" loading="lazy" /></a>
+          <a href="peatland.html#img-2" title="Satellite vs Soil Moisture"><img src="assets/peatland/thumbs/03_satellite_vs_soil_moisture_grid.jpg" alt="Satellite vs Moisture" loading="lazy" /></a>
+          <a href="peatland.html#img-4" title="Corrected Time Series"><img src="assets/peatland/thumbs/05_corrected_time_series.jpg" alt="Time Series" loading="lazy" /></a>
+          <a href="peatland.html#img-7" title="Summer Zoomed Change Map"><img src="assets/peatland/thumbs/sz_03_summer_zoomed_change_map.jpg" alt="Summer Change Map" loading="lazy" /></a>
+        </div>
+        <div class="tech-tags">
+          <span>Sentinel-2 OPTRAM</span>
+          <span>rOPTRAM</span>
+          <span>Peatland Hydrology</span>
+          <span>Soil Moisture Change</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="peatland.html">Open Image Gallery →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Adrian Cole • Hydrologic &amp; Geospatial Modeling Showcase</span>
+      <span>LoRAcle Studio (RAG + MLX LoRA) • NeuralHydrology ONNX LSTM • NRCS SCS Weighted-Q • Debris-Flow Hazard • Sentinel-2 OPTRAM</span>
+    </div>
+  </footer>
+</body>
+</html>

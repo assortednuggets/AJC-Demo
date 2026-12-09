@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07131f"/>
+      <stop offset="100%" stop-color="#0d2438"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Subtle Grid -->
+  <g stroke="#1e3a5f" stroke-opacity="0.28" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <!-- Top App Bar Mock -->
+  <rect x="28" y="24" width="744" height="52" rx="12" fill="#0f2133" stroke="#1e3a5f"/>
+  <rect x="44" y="36" width="28" height="28" rx="7" fill="url(#teal)"/>
+  <text x="58" y="55" fill="#fff" font-family="system-ui, sans-serif" font-size="16" font-weight="800" text-anchor="middle">L</text>
+  <text x="84" y="51" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">LoRAcle Studio</text>
+  <text x="84" y="66" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Full-Text &amp; Vector RAG · Smart Ingestion · Local LoRA Fine-Tuning</text>
+  <rect x="470" y="37" width="132" height="26" rx="13" fill="#0f766e"/>
+  <text x="536" y="54" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Full Local (Offline)</text>
+  <rect x="612" y="37" width="144" height="26" rx="13" fill="#1d4ed8" fill-opacity="0.35" stroke="#3b82f6"/>
+  <text x="684" y="54" fill="#bfdbfe" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Hybrid + Gemini API</text>
+
+  <!-- Left Panel: Hybrid Search & Evidence -->
+  <rect x="28" y="92" width="420" height="330" rx="12" fill="#0f2133" stroke="#1e3a5f"/>
+  <rect x="44" y="108" width="388" height="34" rx="8" fill="#07131f" stroke="#2dd4bf" stroke-opacity="0.5"/>
+  <text x="58" y="129" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">Mandrake magic root ritual &amp; European folklore...</text>
+  <!-- Score Bars -->
+  <rect x="44" y="154" width="388" height="82" rx="9" fill="#132b42" stroke="#1e3a5f"/>
+  <text x="58" y="174" fill="#5eead4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">#1  EXACT + SEMANTIC  •  p. 375</text>
+  <text x="58" y="193" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Theophrastus (c. 372 BC) describes harvesting rituals...</text>
+  <rect x="58" y="206" width="140" height="8" rx="4" fill="#0d9488"/>
+  <text x="206" y="214" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">BM25 100%</text>
+  <rect x="275" y="206" width="110" height="8" rx="4" fill="#3b82f6"/>
+  <text x="392" y="214" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Vec 74%</text>
+
+  <rect x="44" y="246" width="388" height="82" rx="9" fill="#132b42" stroke="#1e3a5f"/>
+  <text x="58" y="266" fill="#5eead4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">#2  EXACT + SEMANTIC  •  p. 383</text>
+  <text x="58" y="285" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Tari'a Shaitan (devil's root) &amp; medieval plant lore...</text>
+  <rect x="58" y="298" width="132" height="8" rx="4" fill="#0d9488"/>
+  <text x="200" y="306" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">BM25 95%</text>
+  <rect x="275" y="298" width="112" height="8" rx="4" fill="#3b82f6"/>
+  <text x="392" y="306" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Vec 75%</text>
+
+  <rect x="44" y="340" width="184" height="66" rx="9" fill="#0d9488" fill-opacity="0.18" stroke="#14b8a6"/>
+  <text x="58" y="362" fill="#5eead4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SQLite FTS5 + LanceDB</text>
+  <text x="58" y="382" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">751 Pages • 1,502 Chunks</text>
+
+  <rect x="240" y="340" width="192" height="66" rx="9" fill="#1d4ed8" fill-opacity="0.18" stroke="#3b82f6"/>
+  <text x="254" y="362" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Apple MLX LoRA Ready</text>
+  <text x="254" y="382" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Gemma 3 + Vertex JSONL</text>
+
+  <!-- Right Panel: 2D Embedding Space Explorer -->
+  <rect x="464" y="92" width="308" height="330" rx="12" fill="#0f2133" stroke="#1e3a5f"/>
+  <text x="480" y="116" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2D Embedding Space (PCA)</text>
+  <text x="480" y="132" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Semantic clusters + live query projection</text>
+  <g opacity="0.88">
+    <circle cx="520" cy="200" r="6" fill="#2dd4bf"/><circle cx="545" cy="185" r="5" fill="#2dd4bf"/>
+    <circle cx="535" cy="222" r="6" fill="#2dd4bf"/><circle cx="562" cy="210" r="5" fill="#2dd4bf"/>
+    <circle cx="630" cy="195" r="6" fill="#38bdf8"/><circle cx="655" cy="180" r="5" fill="#38bdf8"/>
+    <circle cx="670" cy="212" r="6" fill="#38bdf8"/><circle cx="645" cy="228" r="5" fill="#38bdf8"/>
+    <circle cx="555" cy="310" r="6" fill="#a78bfa"/><circle cx="585" cy="328" r="5" fill="#a78bfa"/>
+    <circle cx="570" cy="292" r="6" fill="#a78bfa"/><circle cx="605" cy="306" r="5" fill="#a78bfa"/>
+    <circle cx="690" cy="315" r="6" fill="#fbbf24"/><circle cx="715" cy="295" r="5" fill="#fbbf24"/>
+    <circle cx="725" cy="332" r="6" fill="#fbbf24"/><circle cx="675" cy="340" r="5" fill="#fbbf24"/>
+    <!-- Query Star -->
+    <circle cx="615" cy="252" r="10" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+    <text x="632" y="256" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">LIVE QUERY</text>
+  </g>
+</svg>

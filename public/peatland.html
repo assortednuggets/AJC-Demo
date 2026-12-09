@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peatland Restoration Soil Moisture Gallery (OPTRAM)</title>
+  <link rel="stylesheet" href="css/portfolio.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="index.html" class="back-link">← Back to Portfolio</a>
+        <span class="logo-divider">|</span>
+        <span>03 • <strong>Peatland Restoration Monitoring (OPTRAM)</strong></span>
+      </div>
+      <div class="nav-links">
+        <a href="#full-site">Full Site (5)</a>
+        <a href="#summer-zoom">Summer Zoomed (4)</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="gallery-hero">
+    <div class="container">
+      <div class="hero-kicker">SENTINEL-2 OPTICAL TRAPEZOID MODEL (rOPTRAM) • 2018–2024</div>
+      <h1>Peatland Restoration Soil Moisture Analysis</h1>
+      <p class="hero-lead">
+        Click any figure to inspect it fullscreen in high resolution (use <strong>← / →</strong> arrow keys
+        or <strong>Esc</strong> to navigate).
+      </p>
+    </div>
+  </section>
+
+  <main class="container gallery-sections">
+    <section id="full-site" class="gallery-block">
+      <h2 class="section-title">Full-Site OPTRAM Calibration &amp; Multi-Year Maps</h2>
+      <div id="gridFullSite" class="gallery-grid"></div>
+    </section>
+
+    <section id="summer-zoom" class="gallery-block">
+      <h2 class="section-title">Summer Zoomed Restoration Zone Diagnostics</h2>
+      <div id="gridSummerZoom" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lbClose" class="lb-btn lb-close" aria-label="Close">✕</button>
+    <button id="lbPrev" class="lb-btn lb-prev" aria-label="Previous image">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption>
+        <div>
+          <strong id="lbTitle"></strong>
+          <p id="lbDesc"></p>
+        </div>
+        <a id="lbDownload" class="btn btn-primary" href="#" download>Download Full-Res PNG</a>
+      </figcaption>
+    </figure>
+    <button id="lbNext" class="lb-btn lb-next" aria-label="Next image">›</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="back-link">← Return to Adrian Cole Portfolio</a>
+      <span>79 Sentinel-2 Scenes • 2018–2024</span>
+    </div>
+  </footer>
+
+  <script src="js/peatland_gallery.js"></script>
+</body>
+</html>

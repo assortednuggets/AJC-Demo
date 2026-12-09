@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK-LSTM — NeuralHydrology CAMELS-GB v2 Interactive Simulator</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="btn btn-secondary" style="text-decoration:none;">← Portfolio</a>
+      <div class="brand-badge">UK-LSTM</div>
+      <div>
+        <h1>UK Catchment LSTM Rainfall-Runoff Simulator</h1>
+        <p class="subtitle">NeuralHydrology CudaLSTM (Client-Side ONNX Web) • CAMELS-GB v2 (2015–2022 Test) &amp; DEFRA APIs</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="modelSummaryPill" class="hint-pill">Loading CAMELS-GB v2 model…</span>
+      <button id="btnExportHydroCsv" class="btn btn-secondary" title="Download hydrograph time series as CSV">Hydrograph CSV</button>
+      <button id="btnExportSummaryCsv" class="btn btn-secondary" title="Download all catchment metrics as CSV">Metrics CSV</button>
+      <button id="btnExportChartPng" class="btn btn-primary" title="Save hydrograph chart as PNG">Save Chart PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: FULL INTERACTIVE UK CATCHMENT MAP -->
+    <section class="map-pane">
+      <div id="map"></div>
+
+      <!-- Floating Map Layer Toolbar -->
+      <div class="map-toolbar">
+        <div class="toolbar-group">
+          <label for="basemapSelect">Basemap</label>
+          <select id="basemapSelect">
+            <option value="hybrid" selected>Google Hybrid</option>
+            <option value="satellite">Google Satellite</option>
+            <option value="terrain">Google Terrain</option>
+            <option value="dark">Carto Dark</option>
+            <option value="osm">OpenStreetMap</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <label for="overlaySelect">Catchment Color</label>
+          <select id="overlaySelect">
+            <option value="NSE" selected>Test NSE (Skill)</option>
+            <option value="KGE">Test KGE</option>
+            <option value="baseflow_index">Baseflow Index (BFI)</option>
+            <option value="runoff_ratio">Runoff Ratio</option>
+            <option value="aridity">Aridity (PET/P)</option>
+            <option value="urban_perc_2022">Urban Cover % (2022)</option>
+          </select>
+        </div>
+        <div class="toolbar-group opacity-group">
+          <label for="opacitySlider">Opacity <span id="opacityVal">68%</span></label>
+          <input id="opacitySlider" type="range" min="15" max="95" value="68" />
+        </div>
+        <div class="toolbar-actions">
+          <button id="btnToggleWfd" class="btn btn-accent" title="Query DEFRA WFD Cycle 3 River Water Body Catchments via OGC API">WFD Cycle 3 Overlay</button>
+          <button id="btnFetchEa" class="btn btn-secondary" title="Query Environment Agency Hydrology API for nearest active station">EA Live Telemetry</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Colorbar Legend -->
+      <div id="mapLegend" class="map-legend"></div>
+    </section>
+
+    <!-- RIGHT: CONTROLS & FULL HYDROLOGIC OUTPUT -->
+    <aside class="dashboard-pane">
+      <!-- 1. Catchment & Test Window -->
+      <div class="card controls-card">
+        <div class="card-header">
+          <h2>1. UK Catchment &amp; Test Window</h2>
+          <span id="onnxStatusBadge" class="badge-warn">Loading ONNX…</span>
+        </div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="basinSelect">Active CAMELS-GB v2 Catchment (or click map)</label>
+            <select id="basinSelect"></select>
+          </div>
+          <div class="field">
+            <label for="periodSelect">Hydrologic Water Year</label>
+            <select id="periodSelect">
+              <option value="2019-10-01|2020-09-30" selected>WY 2019–20 (Storms Ciara &amp; Dennis)</option>
+              <option value="2015-10-01|2016-09-30">WY 2015–16 (Storms Desmond &amp; Eva)</option>
+              <option value="2017-10-01|2018-09-30">WY 2017–18 (Beast from the East)</option>
+              <option value="2020-10-01|2021-09-30">WY 2020–21 (Storm Christoph)</option>
+              <option value="2021-10-01|2022-09-30">WY 2021–22 (2022 UK Drought)</option>
+              <option value="2015-10-01|2022-09-30">Full 7-Year Test (2015–2022)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="unitSelect">Discharge Units</label>
+            <select id="unitSelect">
+              <option value="m3s" selected>m³/s (Volumetric Flow)</option>
+              <option value="mm">mm/day (Specific Runoff)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Live ONNX Climate & Land-Use Perturbation -->
+      <div class="card controls-card">
+        <div class="card-header">
+          <h2>2. Live Climate &amp; Land-Use Scenario (ONNX LSTM)</h2>
+          <button id="btnResetScenario" class="btn btn-ghost btn-sm">Reset</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="rainScaleSlider"><span>Precipitation Scaling</span><strong id="rainScaleVal">0%</strong></label>
+            <input id="rainScaleSlider" type="range" min="-30" max="50" step="5" value="0" />
+          </div>
+          <div class="field">
+            <label for="tempShiftSlider"><span>Temperature Shift</span><strong id="tempShiftVal">0.0 °C</strong></label>
+            <input id="tempShiftSlider" type="range" min="-2" max="4" step="0.5" value="0" />
+          </div>
+          <div class="field">
+            <label for="petScaleSlider"><span>PET Scaling</span><strong id="petScaleVal">0%</strong></label>
+            <input id="petScaleSlider" type="range" min="-20" max="40" step="5" value="0" />
+          </div>
+          <div class="field">
+            <label for="urbanShiftSlider"><span>Urban Cover Δ</span><strong id="urbanShiftVal">0%</strong></label>
+            <input id="urbanShiftSlider" type="range" min="-10" max="30" step="2" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Card KPI Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Test NSE (2015–2022)</div>
+          <div class="kpi-value" id="kpiNse">—</div>
+          <div class="kpi-sub" id="kpiNseSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Test KGE &amp; Pearson r</div>
+          <div class="kpi-value" id="kpiKge">—</div>
+          <div class="kpi-sub" id="kpiKgeSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Peak Flow (Window)</div>
+          <div class="kpi-value" id="kpiPeak">—</div>
+          <div class="kpi-sub" id="kpiPeakSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mean Flow (Window)</div>
+          <div class="kpi-value" id="kpiMean">—</div>
+          <div class="kpi-sub" id="kpiMeanSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">High-Flow Bias / BFI</div>
+          <div class="kpi-value" id="kpiFhv">—</div>
+          <div class="kpi-sub" id="kpiFhvSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Catchment Area</div>
+          <div class="kpi-value" id="kpiArea">—</div>
+          <div class="kpi-sub" id="kpiAreaSub">—</div>
+        </div>
+      </div>
+
+      <!-- Interactive Hydrograph & Hyetograph -->
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2>Runoff Hydrograph &amp; Precipitation Hyetograph</h2>
+          <span id="inferenceBadge" class="badge-ok">Ready</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="hydrographChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Seasonal Skill & Catchment Attributes -->
+      <div class="card table-card">
+        <div class="card-header">
+          <h2>Seasonal Test Skill &amp; Catchment Profile</h2>
+          <span id="basinMetaBadge" class="badge-muted">—</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>Months</th>
+              <th>Test NSE</th>
+              <th>Regime</th>
+            </tr>
+          </thead>
+          <tbody id="seasonalTableBody"></tbody>
+        </table>
+        <div id="attrChips" class="attr-grid"></div>
+      </div>
+
+      <!-- DEFRA EA Hydrology API Live Telemetry Card (shown on demand) -->
+      <div id="eaTelemetryCard" class="card hidden">
+        <div class="card-header">
+          <h2>DEFRA Environment Agency Live Telemetry</h2>
+          <span id="eaStatusBadge" class="badge-muted">Idle</span>
+        </div>
+        <div id="eaTelemetryBody" class="telemetry-body"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Leaflet, Chart.js, and ONNX Runtime Web -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script src="js/onnx_engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

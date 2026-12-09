@@ -1,0 +1,1938 @@
+{
+  "experiment_name": "uk_camels_gb_v2_daily_lstm",
+  "run_name": "uk_camels_gb_v2_daily_lstm_0912_113905",
+  "epoch": "model_epoch015",
+  "n_basins": 200,
+  "hidden_size": 128,
+  "seq_length": 365,
+  "spinup_start": "2014-10-01",
+  "test_start": "2015-10-01",
+  "test_end": "2022-09-30",
+  "dynamic_inputs": [
+    "precipitation_haduk",
+    "pet_hydrope",
+    "temperature_haduk"
+  ],
+  "static_attributes": [
+    "area",
+    "dpsbar",
+    "elev_mean",
+    "gauge_lat",
+    "gauge_lon",
+    "p_mean",
+    "pet_mean",
+    "aridity",
+    "p_seasonality",
+    "frac_snow",
+    "high_prec_freq",
+    "low_prec_freq",
+    "sand_perc",
+    "silt_perc",
+    "clay_perc",
+    "organic_perc",
+    "porosity_cosby",
+    "conductivity_cosby",
+    "root_depth",
+    "tawc",
+    "dwood_perc_2022",
+    "ewood_perc_2022",
+    "grass_perc_2022",
+    "shrub_perc_2022",
+    "crop_perc_2022",
+    "urban_perc_2022",
+    "inter_high_perc",
+    "frac_high_perc",
+    "no_gw_perc",
+    "num_reservoir",
+    "reservoir_cap"
+  ],
+  "target_variable": "discharge_spec",
+  "scaler": {
+    "x_center": {
+      "precipitation_haduk": 3.064462423324585,
+      "pet_hydrope": 1.5141545534133911,
+      "temperature_haduk": 9.209916114807129,
+      "discharge_spec": 1.7693692445755005
+    },
+    "x_scale": {
+      "precipitation_haduk": 5.9044599533081055,
+      "pet_hydrope": 1.1263221502304077,
+      "temperature_haduk": 5.258108139038086,
+      "discharge_spec": 3.1765408515930176
+    },
+    "attr_means": {
+      "area": 644.2461500000001,
+      "dpsbar": 92.91799999999999,
+      "elev_mean": 190.185,
+      "gauge_lat": 52.9816,
+      "gauge_lon": -2.1212,
+      "p_mean": 3.0047,
+      "pet_mean": 1.4803,
+      "aridity": 0.5871999999999999,
+      "p_seasonality": -0.13299999999999998,
+      "frac_snow": 0.01785,
+      "high_prec_freq": 15.553000000000003,
+      "low_prec_freq": 211.4563,
+      "sand_perc": 44.5633,
+      "silt_perc": 29.982799999999997,
+      "clay_perc": 25.451999999999998,
+      "organic_perc": 2.66615,
+      "porosity_cosby": 43.2293,
+      "conductivity_cosby": 1.3626999999999998,
+      "root_depth": 1.0478999999999998,
+      "tawc": 89.80625,
+      "dwood_perc_2022": 7.339849999999999,
+      "ewood_perc_2022": 5.044950000000001,
+      "grass_perc_2022": 47.55085,
+      "shrub_perc_2022": 8.247849999999998,
+      "crop_perc_2022": 23.69125,
+      "urban_perc_2022": 7.115400000000001,
+      "inter_high_perc": 2.04255,
+      "frac_high_perc": 5.8801499999999995,
+      "no_gw_perc": 43.66095,
+      "num_reservoir": 1.08,
+      "reservoir_cap": 17951.8301
+    },
+    "attr_stds": {
+      "area": 1306.2502855452753,
+      "dpsbar": 61.17373295802783,
+      "elev_mean": 115.56542568201498,
+      "gauge_lat": 1.917380289843253,
+      "gauge_lon": 1.6222856138995152,
+      "p_mean": 1.3254372218802852,
+      "pet_mean": 0.1485031174063258,
+      "aridity": 0.24829703398435338,
+      "p_seasonality": 0.11345200211507771,
+      "frac_snow": 0.02009718848308447,
+      "high_prec_freq": 2.654608394592923,
+      "low_prec_freq": 29.9110094571166,
+      "sand_perc": 9.63734393391159,
+      "silt_perc": 5.552385983570736,
+      "clay_perc": 8.041340609249794,
+      "organic_perc": 3.226610256326468,
+      "porosity_cosby": 1.1375962094163254,
+      "conductivity_cosby": 0.4438883806458126,
+      "root_depth": 0.21260903794306435,
+      "tawc": 16.54331520060696,
+      "dwood_perc_2022": 4.757200886960153,
+      "ewood_perc_2022": 6.479567964186545,
+      "grass_perc_2022": 20.096945661020484,
+      "shrub_perc_2022": 14.711282132684328,
+      "crop_perc_2022": 24.10587740708325,
+      "urban_perc_2022": 10.307214326668452,
+      "inter_high_perc": 7.610766441471791,
+      "frac_high_perc": 15.193099117079669,
+      "no_gw_perc": 23.339415549418586,
+      "num_reservoir": 2.5249707695208423,
+      "reservoir_cap": 53218.38494949963
+    }
+  },
+  "summary_metrics": {
+    "median_nse": 0.881,
+    "mean_nse": 0.871,
+    "median_kge": 0.868,
+    "median_r": 0.949
+  },
+  "basins": [
+    {
+      "gauge_id": "10002",
+      "gauge_name": "Ugie at Inverugie",
+      "area_km2": 325.72,
+      "lat": 57.53,
+      "lon": -1.83,
+      "NSE": 0.89,
+      "KGE": 0.868
+    },
+    {
+      "gauge_id": "11001",
+      "gauge_name": "Don at Parkhill",
+      "area_km2": 1269.16,
+      "lat": 57.22,
+      "lon": -2.19,
+      "NSE": 0.909,
+      "KGE": 0.793
+    },
+    {
+      "gauge_id": "14001",
+      "gauge_name": "Eden at Kemback",
+      "area_km2": 308.74,
+      "lat": 56.33,
+      "lon": -2.95,
+      "NSE": 0.937,
+      "KGE": 0.95
+    },
+    {
+      "gauge_id": "15006",
+      "gauge_name": "Tay at Ballathie",
+      "area_km2": 4586.78,
+      "lat": 56.51,
+      "lon": -3.39,
+      "NSE": 0.926,
+      "KGE": 0.879
+    },
+    {
+      "gauge_id": "15007",
+      "gauge_name": "Tay at Pitnacree",
+      "area_km2": 1149.08,
+      "lat": 56.66,
+      "lon": -3.76,
+      "NSE": 0.924,
+      "KGE": 0.866
+    },
+    {
+      "gauge_id": "16001",
+      "gauge_name": "Earn at Kinkell Bridge",
+      "area_km2": 584.66,
+      "lat": 56.33,
+      "lon": -3.73,
+      "NSE": 0.895,
+      "KGE": 0.867
+    },
+    {
+      "gauge_id": "17005",
+      "gauge_name": "Avon at Polmonthill",
+      "area_km2": 194.81,
+      "lat": 56.0,
+      "lon": -3.68,
+      "NSE": 0.901,
+      "KGE": 0.92
+    },
+    {
+      "gauge_id": "18001",
+      "gauge_name": "Allan Water at Kinbuck",
+      "area_km2": 160.28,
+      "lat": 56.23,
+      "lon": -3.95,
+      "NSE": 0.814,
+      "KGE": 0.894
+    },
+    {
+      "gauge_id": "18003",
+      "gauge_name": "Teith at Bridge of Teith",
+      "area_km2": 515.62,
+      "lat": 56.19,
+      "lon": -4.06,
+      "NSE": 0.917,
+      "KGE": 0.828
+    },
+    {
+      "gauge_id": "19001",
+      "gauge_name": "Almond at Craigiehall",
+      "area_km2": 379.52,
+      "lat": 55.96,
+      "lon": -3.34,
+      "NSE": 0.889,
+      "KGE": 0.875
+    },
+    {
+      "gauge_id": "20002",
+      "gauge_name": "West Peffer Burn at Luffness",
+      "area_km2": 25.51,
+      "lat": 56.02,
+      "lon": -2.82,
+      "NSE": 0.851,
+      "KGE": 0.856
+    },
+    {
+      "gauge_id": "21003",
+      "gauge_name": "Tweed at Peebles",
+      "area_km2": 698.13,
+      "lat": 55.65,
+      "lon": -3.18,
+      "NSE": 0.905,
+      "KGE": 0.885
+    },
+    {
+      "gauge_id": "21006",
+      "gauge_name": "Tweed at Boleside",
+      "area_km2": 1505.54,
+      "lat": 55.59,
+      "lon": -2.8,
+      "NSE": 0.916,
+      "KGE": 0.883
+    },
+    {
+      "gauge_id": "21008",
+      "gauge_name": "Teviot at Ormiston Mill",
+      "area_km2": 1121.54,
+      "lat": 55.55,
+      "lon": -2.47,
+      "NSE": 0.867,
+      "KGE": 0.837
+    },
+    {
+      "gauge_id": "21009",
+      "gauge_name": "Tweed at Norham",
+      "area_km2": 4398.76,
+      "lat": 55.72,
+      "lon": -2.16,
+      "NSE": 0.945,
+      "KGE": 0.916
+    },
+    {
+      "gauge_id": "21012",
+      "gauge_name": "Teviot at Hawick",
+      "area_km2": 324.42,
+      "lat": 55.43,
+      "lon": -2.76,
+      "NSE": 0.872,
+      "KGE": 0.853
+    },
+    {
+      "gauge_id": "21013",
+      "gauge_name": "Gala Water at Galashiels",
+      "area_km2": 205.44,
+      "lat": 55.63,
+      "lon": -2.83,
+      "NSE": 0.85,
+      "KGE": 0.864
+    },
+    {
+      "gauge_id": "21015",
+      "gauge_name": "Leader Water at Earlston",
+      "area_km2": 239.12,
+      "lat": 55.64,
+      "lon": -2.69,
+      "NSE": 0.789,
+      "KGE": 0.84
+    },
+    {
+      "gauge_id": "21016",
+      "gauge_name": "Eye Water at Eyemouth Mill",
+      "area_km2": 118.86,
+      "lat": 55.87,
+      "lon": -2.09,
+      "NSE": 0.882,
+      "KGE": 0.836
+    },
+    {
+      "gauge_id": "21022",
+      "gauge_name": "Whiteadder Water at Hutton Castle",
+      "area_km2": 502.23,
+      "lat": 55.79,
+      "lon": -2.19,
+      "NSE": 0.859,
+      "KGE": 0.874
+    },
+    {
+      "gauge_id": "23004",
+      "gauge_name": "South Tyne at Haydon Bridge",
+      "area_km2": 749.89,
+      "lat": 54.98,
+      "lon": -2.23,
+      "NSE": 0.861,
+      "KGE": 0.868
+    },
+    {
+      "gauge_id": "23007",
+      "gauge_name": "Derwent at Rowlands Gill",
+      "area_km2": 243.99,
+      "lat": 54.92,
+      "lon": -1.74,
+      "NSE": 0.876,
+      "KGE": 0.826
+    },
+    {
+      "gauge_id": "24005",
+      "gauge_name": "Browney at Burnhall",
+      "area_km2": 178.99,
+      "lat": 54.74,
+      "lon": -1.6,
+      "NSE": 0.843,
+      "KGE": 0.812
+    },
+    {
+      "gauge_id": "26003",
+      "gauge_name": "Foston Beck at Foston Mill",
+      "area_km2": 59.59,
+      "lat": 53.98,
+      "lon": -0.33,
+      "NSE": 0.921,
+      "KGE": 0.843
+    },
+    {
+      "gauge_id": "27001",
+      "gauge_name": "Nidd at Hunsingore Weir",
+      "area_km2": 493.92,
+      "lat": 53.97,
+      "lon": -1.35,
+      "NSE": 0.917,
+      "KGE": 0.941
+    },
+    {
+      "gauge_id": "27003",
+      "gauge_name": "Aire at Beal",
+      "area_km2": 1935.97,
+      "lat": 53.72,
+      "lon": -1.2,
+      "NSE": 0.949,
+      "KGE": 0.944
+    },
+    {
+      "gauge_id": "27006",
+      "gauge_name": "Don at Sheffield Hadfields",
+      "area_km2": 364.88,
+      "lat": 53.41,
+      "lon": -1.42,
+      "NSE": 0.872,
+      "KGE": 0.85
+    },
+    {
+      "gauge_id": "27009",
+      "gauge_name": "Ouse at Skelton",
+      "area_km2": 3300.8,
+      "lat": 53.99,
+      "lon": -1.13,
+      "NSE": 0.941,
+      "KGE": 0.927
+    },
+    {
+      "gauge_id": "27023",
+      "gauge_name": "Dearne at Barnsley Weir",
+      "area_km2": 119.56,
+      "lat": 53.56,
+      "lon": -1.47,
+      "NSE": 0.881,
+      "KGE": 0.875
+    },
+    {
+      "gauge_id": "27026",
+      "gauge_name": "Rother at Whittington",
+      "area_km2": 167.03,
+      "lat": 53.27,
+      "lon": -1.41,
+      "NSE": 0.9,
+      "KGE": 0.905
+    },
+    {
+      "gauge_id": "27030",
+      "gauge_name": "Dearne at Adwick",
+      "area_km2": 310.98,
+      "lat": 53.51,
+      "lon": -1.28,
+      "NSE": 0.898,
+      "KGE": 0.774
+    },
+    {
+      "gauge_id": "27038",
+      "gauge_name": "Costa Beck at Gatehouses",
+      "area_km2": 8.85,
+      "lat": 54.24,
+      "lon": -0.81,
+      "NSE": 0.073,
+      "KGE": 0.553
+    },
+    {
+      "gauge_id": "27042",
+      "gauge_name": "Dove at Kirkby Mills",
+      "area_km2": 60.34,
+      "lat": 54.26,
+      "lon": -0.92,
+      "NSE": 0.874,
+      "KGE": 0.935
+    },
+    {
+      "gauge_id": "27071",
+      "gauge_name": "Swale at Crakehill",
+      "area_km2": 1354.42,
+      "lat": 54.15,
+      "lon": -1.35,
+      "NSE": 0.92,
+      "KGE": 0.932
+    },
+    {
+      "gauge_id": "28008",
+      "gauge_name": "Dove at Rocester Weir",
+      "area_km2": 397.98,
+      "lat": 52.95,
+      "lon": -1.83,
+      "NSE": 0.896,
+      "KGE": 0.918
+    },
+    {
+      "gauge_id": "28009",
+      "gauge_name": "Trent at Colwick",
+      "area_km2": 7466.41,
+      "lat": 52.95,
+      "lon": -1.08,
+      "NSE": 0.967,
+      "KGE": 0.941
+    },
+    {
+      "gauge_id": "28012",
+      "gauge_name": "Trent at Yoxall",
+      "area_km2": 1206.59,
+      "lat": 52.76,
+      "lon": -1.81,
+      "NSE": 0.876,
+      "KGE": 0.848
+    },
+    {
+      "gauge_id": "28018",
+      "gauge_name": "Dove at Marston on Dove",
+      "area_km2": 884.07,
+      "lat": 52.86,
+      "lon": -1.65,
+      "NSE": 0.932,
+      "KGE": 0.957
+    },
+    {
+      "gauge_id": "28022",
+      "gauge_name": "Trent at North Muskham",
+      "area_km2": 8209.42,
+      "lat": 53.14,
+      "lon": -0.8,
+      "NSE": 0.96,
+      "KGE": 0.946
+    },
+    {
+      "gauge_id": "28024",
+      "gauge_name": "Wreake at Syston Mill",
+      "area_km2": 417.02,
+      "lat": 52.71,
+      "lon": -1.09,
+      "NSE": 0.874,
+      "KGE": 0.798
+    },
+    {
+      "gauge_id": "28026",
+      "gauge_name": "Anker at Polesworth",
+      "area_km2": 371.58,
+      "lat": 52.63,
+      "lon": -1.61,
+      "NSE": 0.917,
+      "KGE": 0.858
+    },
+    {
+      "gauge_id": "28031",
+      "gauge_name": "Manifold at Ilam",
+      "area_km2": 148.14,
+      "lat": 53.05,
+      "lon": -1.79,
+      "NSE": 0.857,
+      "KGE": 0.842
+    },
+    {
+      "gauge_id": "28039",
+      "gauge_name": "Rea at Calthorpe Park",
+      "area_km2": 73.69,
+      "lat": 52.46,
+      "lon": -1.9,
+      "NSE": 0.797,
+      "KGE": 0.807
+    },
+    {
+      "gauge_id": "28040",
+      "gauge_name": "Trent at Stoke-On-Trent",
+      "area_km2": 58.51,
+      "lat": 53.02,
+      "lon": -2.16,
+      "NSE": 0.87,
+      "KGE": 0.914
+    },
+    {
+      "gauge_id": "28043",
+      "gauge_name": "Derwent at Chatsworth",
+      "area_km2": 344.36,
+      "lat": 53.21,
+      "lon": -1.61,
+      "NSE": 0.881,
+      "KGE": 0.898
+    },
+    {
+      "gauge_id": "28046",
+      "gauge_name": "Dove at Izaak Walton",
+      "area_km2": 85.69,
+      "lat": 53.06,
+      "lon": -1.78,
+      "NSE": 0.933,
+      "KGE": 0.95
+    },
+    {
+      "gauge_id": "28050",
+      "gauge_name": "Torne at Auckley",
+      "area_km2": 130.2,
+      "lat": 53.5,
+      "lon": -1.03,
+      "NSE": 0.873,
+      "KGE": 0.827
+    },
+    {
+      "gauge_id": "28080",
+      "gauge_name": "Tame at Lea Marston Lakes",
+      "area_km2": 795.11,
+      "lat": 52.54,
+      "lon": -1.69,
+      "NSE": 0.873,
+      "KGE": 0.9
+    },
+    {
+      "gauge_id": "28085",
+      "gauge_name": "Derwent at St Mary's Bridge",
+      "area_km2": 1051.01,
+      "lat": 52.93,
+      "lon": -1.47,
+      "NSE": 0.94,
+      "KGE": 0.869
+    },
+    {
+      "gauge_id": "29003",
+      "gauge_name": "Lud at Louth",
+      "area_km2": 55.72,
+      "lat": 53.37,
+      "lon": 0.01,
+      "NSE": 0.893,
+      "KGE": 0.851
+    },
+    {
+      "gauge_id": "30001",
+      "gauge_name": "Witham at Claypole Mill",
+      "area_km2": 295.68,
+      "lat": 53.02,
+      "lon": -0.75,
+      "NSE": 0.947,
+      "KGE": 0.909
+    },
+    {
+      "gauge_id": "30012",
+      "gauge_name": "Stainfield Beck at Cream Poke Farm",
+      "area_km2": 38.22,
+      "lat": 53.25,
+      "lon": -0.31,
+      "NSE": 0.867,
+      "KGE": 0.882
+    },
+    {
+      "gauge_id": "30014",
+      "gauge_name": "Pointon Lode at Pointon",
+      "area_km2": 10.93,
+      "lat": 52.87,
+      "lon": -0.33,
+      "NSE": 0.818,
+      "KGE": 0.827
+    },
+    {
+      "gauge_id": "31010",
+      "gauge_name": "Chater at Fosters Bridge",
+      "area_km2": 68.81,
+      "lat": 52.62,
+      "lon": -0.58,
+      "NSE": 0.879,
+      "KGE": 0.772
+    },
+    {
+      "gauge_id": "33006",
+      "gauge_name": "Wissey at Northwold Total",
+      "area_km2": 259.36,
+      "lat": 52.54,
+      "lon": 0.61,
+      "NSE": 0.7,
+      "KGE": 0.771
+    },
+    {
+      "gauge_id": "33012",
+      "gauge_name": "Kym at Meagre Farm",
+      "area_km2": 138.16,
+      "lat": 52.25,
+      "lon": -0.31,
+      "NSE": 0.912,
+      "KGE": 0.918
+    },
+    {
+      "gauge_id": "33013",
+      "gauge_name": "Sapiston at Rectory Bridge",
+      "area_km2": 196.16,
+      "lat": 52.38,
+      "lon": 0.78,
+      "NSE": 0.755,
+      "KGE": 0.653
+    },
+    {
+      "gauge_id": "33018",
+      "gauge_name": "Tove at Cappenham Bridge",
+      "area_km2": 132.54,
+      "lat": 52.13,
+      "lon": -0.96,
+      "NSE": 0.847,
+      "KGE": 0.788
+    },
+    {
+      "gauge_id": "33019",
+      "gauge_name": "Thet at Melford Bridge",
+      "area_km2": 311.38,
+      "lat": 52.41,
+      "lon": 0.76,
+      "NSE": 0.897,
+      "KGE": 0.875
+    },
+    {
+      "gauge_id": "33021",
+      "gauge_name": "Rhee at Burnt Mill",
+      "area_km2": 308.05,
+      "lat": 52.15,
+      "lon": 0.07,
+      "NSE": 0.824,
+      "KGE": 0.703
+    },
+    {
+      "gauge_id": "33022",
+      "gauge_name": "Ivel at Blunham",
+      "area_km2": 539.63,
+      "lat": 52.14,
+      "lon": -0.32,
+      "NSE": 0.917,
+      "KGE": 0.885
+    },
+    {
+      "gauge_id": "33023",
+      "gauge_name": "Lea Brook at Beck Bridge",
+      "area_km2": 131.55,
+      "lat": 52.33,
+      "lon": 0.44,
+      "NSE": 0.617,
+      "KGE": 0.555
+    },
+    {
+      "gauge_id": "33024",
+      "gauge_name": "Cam at Dernford",
+      "area_km2": 199.59,
+      "lat": 52.13,
+      "lon": 0.14,
+      "NSE": 0.854,
+      "KGE": 0.873
+    },
+    {
+      "gauge_id": "33028",
+      "gauge_name": "Flit at Shefford",
+      "area_km2": 119.42,
+      "lat": 52.04,
+      "lon": -0.34,
+      "NSE": 0.876,
+      "KGE": 0.909
+    },
+    {
+      "gauge_id": "33034",
+      "gauge_name": "Little Ouse at Abbey Heath",
+      "area_km2": 707.76,
+      "lat": 52.43,
+      "lon": 0.72,
+      "NSE": 0.87,
+      "KGE": 0.843
+    },
+    {
+      "gauge_id": "34003",
+      "gauge_name": "Bure at Ingworth",
+      "area_km2": 161.4,
+      "lat": 52.82,
+      "lon": 1.25,
+      "NSE": 0.864,
+      "KGE": 0.875
+    },
+    {
+      "gauge_id": "34006",
+      "gauge_name": "Waveney at Needham Mill",
+      "area_km2": 376.08,
+      "lat": 52.38,
+      "lon": 1.27,
+      "NSE": 0.879,
+      "KGE": 0.868
+    },
+    {
+      "gauge_id": "36006",
+      "gauge_name": "Stour at Langham",
+      "area_km2": 571.35,
+      "lat": 51.97,
+      "lon": 0.94,
+      "NSE": 0.826,
+      "KGE": 0.824
+    },
+    {
+      "gauge_id": "36009",
+      "gauge_name": "Brett at Cockfield",
+      "area_km2": 25.56,
+      "lat": 52.14,
+      "lon": 0.79,
+      "NSE": 0.811,
+      "KGE": 0.861
+    },
+    {
+      "gauge_id": "36010",
+      "gauge_name": "Bumpstead Brook at Broad Green",
+      "area_km2": 27.55,
+      "lat": 52.05,
+      "lon": 0.46,
+      "NSE": 0.751,
+      "KGE": 0.717
+    },
+    {
+      "gauge_id": "36012",
+      "gauge_name": "Stour at Kedington",
+      "area_km2": 76.65,
+      "lat": 52.08,
+      "lon": 0.49,
+      "NSE": 0.318,
+      "KGE": 0.358
+    },
+    {
+      "gauge_id": "37001",
+      "gauge_name": "Roding at Redbridge",
+      "area_km2": 301.05,
+      "lat": 51.58,
+      "lon": 0.04,
+      "NSE": 0.877,
+      "KGE": 0.934
+    },
+    {
+      "gauge_id": "37003",
+      "gauge_name": "Ter at Crabbs Bridge",
+      "area_km2": 77.76,
+      "lat": 51.77,
+      "lon": 0.59,
+      "NSE": 0.72,
+      "KGE": 0.661
+    },
+    {
+      "gauge_id": "37005",
+      "gauge_name": "Colne at Lexden",
+      "area_km2": 235.89,
+      "lat": 51.9,
+      "lon": 0.85,
+      "NSE": 0.809,
+      "KGE": 0.772
+    },
+    {
+      "gauge_id": "37008",
+      "gauge_name": "Chelmer at Springfield",
+      "area_km2": 189.62,
+      "lat": 51.74,
+      "lon": 0.48,
+      "NSE": 0.854,
+      "KGE": 0.915
+    },
+    {
+      "gauge_id": "37009",
+      "gauge_name": "Brain at Guithavon Valley",
+      "area_km2": 60.27,
+      "lat": 51.8,
+      "lon": 0.63,
+      "NSE": 0.877,
+      "KGE": 0.868
+    },
+    {
+      "gauge_id": "37010",
+      "gauge_name": "Blackwater at Appleford Bridge",
+      "area_km2": 249.11,
+      "lat": 51.81,
+      "lon": 0.67,
+      "NSE": 0.781,
+      "KGE": 0.859
+    },
+    {
+      "gauge_id": "37011",
+      "gauge_name": "Chelmer at Churchend",
+      "area_km2": 72.78,
+      "lat": 51.88,
+      "lon": 0.37,
+      "NSE": 0.868,
+      "KGE": 0.892
+    },
+    {
+      "gauge_id": "37019",
+      "gauge_name": "Beam at Bretons Farm",
+      "area_km2": 51.54,
+      "lat": 51.55,
+      "lon": 0.18,
+      "NSE": 0.723,
+      "KGE": 0.721
+    },
+    {
+      "gauge_id": "37020",
+      "gauge_name": "Chelmer at Felsted",
+      "area_km2": 133.45,
+      "lat": 51.85,
+      "lon": 0.42,
+      "NSE": 0.792,
+      "KGE": 0.638
+    },
+    {
+      "gauge_id": "38001",
+      "gauge_name": "Lee at Feildes Weir",
+      "area_km2": 1045.1,
+      "lat": 51.76,
+      "lon": 0.01,
+      "NSE": 0.92,
+      "KGE": 0.914
+    },
+    {
+      "gauge_id": "38003",
+      "gauge_name": "Mimram at Panshanger Park",
+      "area_km2": 130.21,
+      "lat": 51.8,
+      "lon": -0.14,
+      "NSE": 0.822,
+      "KGE": 0.889
+    },
+    {
+      "gauge_id": "38007",
+      "gauge_name": "Canons Brook at Elizabeth Way",
+      "area_km2": 20.76,
+      "lat": 51.77,
+      "lon": 0.07,
+      "NSE": 0.8,
+      "KGE": 0.847
+    },
+    {
+      "gauge_id": "38018",
+      "gauge_name": "Upper Lee at Water Hall",
+      "area_km2": 157.73,
+      "lat": 51.77,
+      "lon": -0.12,
+      "NSE": 0.852,
+      "KGE": 0.891
+    },
+    {
+      "gauge_id": "39001",
+      "gauge_name": "Thames at Kingston",
+      "area_km2": 9930.83,
+      "lat": 51.42,
+      "lon": -0.31,
+      "NSE": 0.947,
+      "KGE": 0.862
+    },
+    {
+      "gauge_id": "39010",
+      "gauge_name": "Colne at Denham",
+      "area_km2": 725.9,
+      "lat": 51.57,
+      "lon": -0.48,
+      "NSE": 0.849,
+      "KGE": 0.875
+    },
+    {
+      "gauge_id": "39011",
+      "gauge_name": "Wey at Tilford",
+      "area_km2": 391.32,
+      "lat": 51.18,
+      "lon": -0.75,
+      "NSE": 0.798,
+      "KGE": 0.619
+    },
+    {
+      "gauge_id": "39014",
+      "gauge_name": "Ver at Hansteads",
+      "area_km2": 134.55,
+      "lat": 51.7,
+      "lon": -0.34,
+      "NSE": 0.759,
+      "KGE": 0.763
+    },
+    {
+      "gauge_id": "39021",
+      "gauge_name": "Cherwell at Enslow Mill",
+      "area_km2": 555.46,
+      "lat": 51.86,
+      "lon": -1.3,
+      "NSE": 0.87,
+      "KGE": 0.857
+    },
+    {
+      "gauge_id": "39023",
+      "gauge_name": "Wye at Bourne End Hedsor",
+      "area_km2": 134.18,
+      "lat": 51.57,
+      "lon": -0.71,
+      "NSE": 0.766,
+      "KGE": 0.877
+    },
+    {
+      "gauge_id": "39029",
+      "gauge_name": "Tilling Bourne at Shalford",
+      "area_km2": 58.78,
+      "lat": 51.22,
+      "lon": -0.57,
+      "NSE": 0.775,
+      "KGE": 0.663
+    },
+    {
+      "gauge_id": "39052",
+      "gauge_name": "The Cut at Binfield",
+      "area_km2": 49.99,
+      "lat": 51.43,
+      "lon": -0.77,
+      "NSE": 0.859,
+      "KGE": 0.834
+    },
+    {
+      "gauge_id": "40003",
+      "gauge_name": "Medway at Teston / East Farleigh",
+      "area_km2": 1261.31,
+      "lat": 51.25,
+      "lon": 0.45,
+      "NSE": 0.937,
+      "KGE": 0.861
+    },
+    {
+      "gauge_id": "40007",
+      "gauge_name": "Medway at Chafford / Colliers Land Bridge",
+      "area_km2": 252.07,
+      "lat": 51.14,
+      "lon": 0.17,
+      "NSE": 0.881,
+      "KGE": 0.825
+    },
+    {
+      "gauge_id": "40011",
+      "gauge_name": "Great Stour at Horton",
+      "area_km2": 341.26,
+      "lat": 51.26,
+      "lon": 1.03,
+      "NSE": 0.951,
+      "KGE": 0.964
+    },
+    {
+      "gauge_id": "40012",
+      "gauge_name": "Darent at Hawley",
+      "area_km2": 187.31,
+      "lat": 51.42,
+      "lon": 0.23,
+      "NSE": 0.907,
+      "KGE": 0.929
+    },
+    {
+      "gauge_id": "40013",
+      "gauge_name": "Darent at Otford",
+      "area_km2": 98.19,
+      "lat": 51.3,
+      "lon": 0.19,
+      "NSE": 0.83,
+      "KGE": 0.902
+    },
+    {
+      "gauge_id": "41001",
+      "gauge_name": "Nunningham Stream at Tilley Bridge",
+      "area_km2": 17.11,
+      "lat": 50.89,
+      "lon": 0.36,
+      "NSE": 0.476,
+      "KGE": 0.15
+    },
+    {
+      "gauge_id": "41016",
+      "gauge_name": "Cuckmere at Cowbeech",
+      "area_km2": 19.09,
+      "lat": 50.91,
+      "lon": 0.29,
+      "NSE": 0.825,
+      "KGE": 0.748
+    },
+    {
+      "gauge_id": "41022",
+      "gauge_name": "Lod at Halfway Bridge",
+      "area_km2": 52.44,
+      "lat": 50.99,
+      "lon": -0.67,
+      "NSE": 0.876,
+      "KGE": 0.876
+    },
+    {
+      "gauge_id": "42006",
+      "gauge_name": "Meon at Mislingford",
+      "area_km2": 75.84,
+      "lat": 50.92,
+      "lon": -1.16,
+      "NSE": 0.96,
+      "KGE": 0.966
+    },
+    {
+      "gauge_id": "42008",
+      "gauge_name": "Cheriton Stream at Sewards Bridge",
+      "area_km2": 74.33,
+      "lat": 51.09,
+      "lon": -1.18,
+      "NSE": 0.946,
+      "KGE": 0.908
+    },
+    {
+      "gauge_id": "43005",
+      "gauge_name": "Avon at Amesbury",
+      "area_km2": 326.47,
+      "lat": 51.17,
+      "lon": -1.79,
+      "NSE": 0.961,
+      "KGE": 0.951
+    },
+    {
+      "gauge_id": "43008",
+      "gauge_name": "Wylye at South Newton",
+      "area_km2": 448.17,
+      "lat": 51.11,
+      "lon": -1.88,
+      "NSE": 0.967,
+      "KGE": 0.913
+    },
+    {
+      "gauge_id": "43009",
+      "gauge_name": "Stour at Hammoon",
+      "area_km2": 518.75,
+      "lat": 50.93,
+      "lon": -2.26,
+      "NSE": 0.892,
+      "KGE": 0.747
+    },
+    {
+      "gauge_id": "44001",
+      "gauge_name": "Frome at East Stoke Total",
+      "area_km2": 414.59,
+      "lat": 50.68,
+      "lon": -2.19,
+      "NSE": 0.973,
+      "KGE": 0.934
+    },
+    {
+      "gauge_id": "44002",
+      "gauge_name": "Piddle at Baggs Mill",
+      "area_km2": 183.79,
+      "lat": 50.69,
+      "lon": -2.12,
+      "NSE": 0.91,
+      "KGE": 0.77
+    },
+    {
+      "gauge_id": "44006",
+      "gauge_name": "Sydling Water at Sydling St Nicholas",
+      "area_km2": 12.05,
+      "lat": 50.8,
+      "lon": -2.52,
+      "NSE": 0.941,
+      "KGE": 0.853
+    },
+    {
+      "gauge_id": "45001",
+      "gauge_name": "Exe at Thorverton",
+      "area_km2": 608.15,
+      "lat": 50.8,
+      "lon": -3.51,
+      "NSE": 0.937,
+      "KGE": 0.923
+    },
+    {
+      "gauge_id": "45003",
+      "gauge_name": "Culm at Woodmill",
+      "area_km2": 228.91,
+      "lat": 50.84,
+      "lon": -3.39,
+      "NSE": 0.898,
+      "KGE": 0.933
+    },
+    {
+      "gauge_id": "45004",
+      "gauge_name": "Axe at Whitford",
+      "area_km2": 288.57,
+      "lat": 50.75,
+      "lon": -3.05,
+      "NSE": 0.828,
+      "KGE": 0.819
+    },
+    {
+      "gauge_id": "45005",
+      "gauge_name": "Otter at Dotton",
+      "area_km2": 202.83,
+      "lat": 50.69,
+      "lon": -3.29,
+      "NSE": 0.876,
+      "KGE": 0.93
+    },
+    {
+      "gauge_id": "45009",
+      "gauge_name": "Exe at Pixton",
+      "area_km2": 147.81,
+      "lat": 51.02,
+      "lon": -3.52,
+      "NSE": 0.958,
+      "KGE": 0.942
+    },
+    {
+      "gauge_id": "45012",
+      "gauge_name": "Creedy at Cowley",
+      "area_km2": 263.63,
+      "lat": 50.76,
+      "lon": -3.56,
+      "NSE": 0.892,
+      "KGE": 0.849
+    },
+    {
+      "gauge_id": "46003",
+      "gauge_name": "Dart at Austins Bridge",
+      "area_km2": 250.0,
+      "lat": 50.48,
+      "lon": -3.76,
+      "NSE": 0.89,
+      "KGE": 0.809
+    },
+    {
+      "gauge_id": "46005",
+      "gauge_name": "East Dart at Bellever",
+      "area_km2": 22.27,
+      "lat": 50.58,
+      "lon": -3.9,
+      "NSE": 0.813,
+      "KGE": 0.721
+    },
+    {
+      "gauge_id": "47001",
+      "gauge_name": "Tamar at Gunnislake",
+      "area_km2": 920.23,
+      "lat": 50.53,
+      "lon": -4.22,
+      "NSE": 0.938,
+      "KGE": 0.914
+    },
+    {
+      "gauge_id": "47004",
+      "gauge_name": "Lynher at Pillaton Mill",
+      "area_km2": 135.29,
+      "lat": 50.44,
+      "lon": -4.3,
+      "NSE": 0.94,
+      "KGE": 0.886
+    },
+    {
+      "gauge_id": "47008",
+      "gauge_name": "Thrushel at Tinhay",
+      "area_km2": 112.72,
+      "lat": 50.65,
+      "lon": -4.27,
+      "NSE": 0.875,
+      "KGE": 0.933
+    },
+    {
+      "gauge_id": "47009",
+      "gauge_name": "Tiddy at Tideford",
+      "area_km2": 37.4,
+      "lat": 50.41,
+      "lon": -4.33,
+      "NSE": 0.959,
+      "KGE": 0.907
+    },
+    {
+      "gauge_id": "48005",
+      "gauge_name": "Kenwyn at Truro",
+      "area_km2": 19.01,
+      "lat": 50.26,
+      "lon": -5.06,
+      "NSE": 0.922,
+      "KGE": 0.791
+    },
+    {
+      "gauge_id": "49004",
+      "gauge_name": "Gannel at Gwills",
+      "area_km2": 40.82,
+      "lat": 50.39,
+      "lon": -5.06,
+      "NSE": 0.916,
+      "KGE": 0.836
+    },
+    {
+      "gauge_id": "50001",
+      "gauge_name": "Taw at Umberleigh",
+      "area_km2": 832.96,
+      "lat": 51.0,
+      "lon": -3.99,
+      "NSE": 0.948,
+      "KGE": 0.941
+    },
+    {
+      "gauge_id": "50006",
+      "gauge_name": "Mole at Woodleigh",
+      "area_km2": 327.0,
+      "lat": 50.97,
+      "lon": -3.91,
+      "NSE": 0.942,
+      "KGE": 0.926
+    },
+    {
+      "gauge_id": "52004",
+      "gauge_name": "Isle at Ashford Mill",
+      "area_km2": 87.41,
+      "lat": 50.96,
+      "lon": -2.91,
+      "NSE": 0.858,
+      "KGE": 0.928
+    },
+    {
+      "gauge_id": "52005",
+      "gauge_name": "Tone at Bishops Hull",
+      "area_km2": 203.65,
+      "lat": 51.02,
+      "lon": -3.13,
+      "NSE": 0.908,
+      "KGE": 0.897
+    },
+    {
+      "gauge_id": "52006",
+      "gauge_name": "Yeo at Pen Mill",
+      "area_km2": 216.4,
+      "lat": 50.94,
+      "lon": -2.61,
+      "NSE": 0.863,
+      "KGE": 0.826
+    },
+    {
+      "gauge_id": "52007",
+      "gauge_name": "Parrett at Chiselborough",
+      "area_km2": 74.25,
+      "lat": 50.93,
+      "lon": -2.77,
+      "NSE": 0.853,
+      "KGE": 0.745
+    },
+    {
+      "gauge_id": "52010",
+      "gauge_name": "Brue at Lovington",
+      "area_km2": 137.86,
+      "lat": 51.08,
+      "lon": -2.59,
+      "NSE": 0.836,
+      "KGE": 0.7
+    },
+    {
+      "gauge_id": "52011",
+      "gauge_name": "Cary at Somerton",
+      "area_km2": 84.64,
+      "lat": 51.06,
+      "lon": -2.72,
+      "NSE": 0.922,
+      "KGE": 0.882
+    },
+    {
+      "gauge_id": "53006",
+      "gauge_name": "Frome (Bristol) at Frenchay",
+      "area_km2": 151.64,
+      "lat": 51.49,
+      "lon": -2.52,
+      "NSE": 0.906,
+      "KGE": 0.876
+    },
+    {
+      "gauge_id": "53007",
+      "gauge_name": "Frome (Somerset) at Tellisford",
+      "area_km2": 263.76,
+      "lat": 51.31,
+      "lon": -2.28,
+      "NSE": 0.905,
+      "KGE": 0.863
+    },
+    {
+      "gauge_id": "53008",
+      "gauge_name": "Avon at Great Somerford",
+      "area_km2": 305.17,
+      "lat": 51.55,
+      "lon": -2.05,
+      "NSE": 0.95,
+      "KGE": 0.901
+    },
+    {
+      "gauge_id": "53013",
+      "gauge_name": "Marden at Stanley",
+      "area_km2": 99.46,
+      "lat": 51.46,
+      "lon": -2.07,
+      "NSE": 0.884,
+      "KGE": 0.892
+    },
+    {
+      "gauge_id": "54001",
+      "gauge_name": "Severn at Bewdley",
+      "area_km2": 4329.9,
+      "lat": 52.38,
+      "lon": -2.32,
+      "NSE": 0.944,
+      "KGE": 0.874
+    },
+    {
+      "gauge_id": "54003",
+      "gauge_name": "Vyrnwy at Vyrnwy Reservoir",
+      "area_km2": 74.03,
+      "lat": 52.76,
+      "lon": -3.46,
+      "NSE": 0.724,
+      "KGE": 0.667
+    },
+    {
+      "gauge_id": "54005",
+      "gauge_name": "Severn at Montford",
+      "area_km2": 2026.78,
+      "lat": 52.72,
+      "lon": -2.87,
+      "NSE": 0.954,
+      "KGE": 0.959
+    },
+    {
+      "gauge_id": "54008",
+      "gauge_name": "Teme at Tenbury",
+      "area_km2": 1124.63,
+      "lat": 52.31,
+      "lon": -2.59,
+      "NSE": 0.946,
+      "KGE": 0.831
+    },
+    {
+      "gauge_id": "54017",
+      "gauge_name": "Leadon at Wedderburn Bridge",
+      "area_km2": 287.41,
+      "lat": 51.91,
+      "lon": -2.33,
+      "NSE": 0.778,
+      "KGE": 0.639
+    },
+    {
+      "gauge_id": "54019",
+      "gauge_name": "Avon at Stareton",
+      "area_km2": 346.06,
+      "lat": 52.34,
+      "lon": -1.51,
+      "NSE": 0.896,
+      "KGE": 0.903
+    },
+    {
+      "gauge_id": "54020",
+      "gauge_name": "Perry at Yeaton",
+      "area_km2": 188.08,
+      "lat": 52.77,
+      "lon": -2.84,
+      "NSE": 0.934,
+      "KGE": 0.887
+    },
+    {
+      "gauge_id": "54024",
+      "gauge_name": "Worfe at Burcote",
+      "area_km2": 255.23,
+      "lat": 52.56,
+      "lon": -2.38,
+      "NSE": 0.913,
+      "KGE": 0.886
+    },
+    {
+      "gauge_id": "54025",
+      "gauge_name": "Dulas at Rhos-y-pentref",
+      "area_km2": 53.33,
+      "lat": 52.43,
+      "lon": -3.55,
+      "NSE": 0.931,
+      "KGE": 0.89
+    },
+    {
+      "gauge_id": "54028",
+      "gauge_name": "Vyrnwy at Llanymynech",
+      "area_km2": 779.14,
+      "lat": 52.77,
+      "lon": -3.11,
+      "NSE": 0.911,
+      "KGE": 0.812
+    },
+    {
+      "gauge_id": "54029",
+      "gauge_name": "Teme at Knightsford Bridge",
+      "area_km2": 1483.66,
+      "lat": 52.2,
+      "lon": -2.39,
+      "NSE": 0.944,
+      "KGE": 0.878
+    },
+    {
+      "gauge_id": "54032",
+      "gauge_name": "Severn at Saxons Lode",
+      "area_km2": 6864.88,
+      "lat": 52.05,
+      "lon": -2.2,
+      "NSE": 0.932,
+      "KGE": 0.837
+    },
+    {
+      "gauge_id": "55007",
+      "gauge_name": "Wye at Erwood",
+      "area_km2": 1283.39,
+      "lat": 52.09,
+      "lon": -3.35,
+      "NSE": 0.924,
+      "KGE": 0.88
+    },
+    {
+      "gauge_id": "55013",
+      "gauge_name": "Arrow at Titley Mill",
+      "area_km2": 125.9,
+      "lat": 52.22,
+      "lon": -2.98,
+      "NSE": 0.939,
+      "KGE": 0.918
+    },
+    {
+      "gauge_id": "55014",
+      "gauge_name": "Lugg at Byton",
+      "area_km2": 202.54,
+      "lat": 52.28,
+      "lon": -2.93,
+      "NSE": 0.874,
+      "KGE": 0.709
+    },
+    {
+      "gauge_id": "55018",
+      "gauge_name": "Frome at Yarkhill",
+      "area_km2": 143.83,
+      "lat": 52.08,
+      "lon": -2.56,
+      "NSE": 0.868,
+      "KGE": 0.848
+    },
+    {
+      "gauge_id": "55023",
+      "gauge_name": "Wye at Redbrook",
+      "area_km2": 4016.24,
+      "lat": 51.8,
+      "lon": -2.69,
+      "NSE": 0.953,
+      "KGE": 0.934
+    },
+    {
+      "gauge_id": "55026",
+      "gauge_name": "Wye at Ddol Farm",
+      "area_km2": 172.12,
+      "lat": 52.3,
+      "lon": -3.5,
+      "NSE": 0.878,
+      "KGE": 0.784
+    },
+    {
+      "gauge_id": "55029",
+      "gauge_name": "Monnow at Grosmont",
+      "area_km2": 355.01,
+      "lat": 51.92,
+      "lon": -2.85,
+      "NSE": 0.869,
+      "KGE": 0.863
+    },
+    {
+      "gauge_id": "55032",
+      "gauge_name": "Elan at Caban Dam",
+      "area_km2": 183.78,
+      "lat": 52.27,
+      "lon": -3.57,
+      "NSE": 0.775,
+      "KGE": 0.7
+    },
+    {
+      "gauge_id": "56001",
+      "gauge_name": "Usk at Chainbridge",
+      "area_km2": 913.25,
+      "lat": 51.75,
+      "lon": -2.95,
+      "NSE": 0.924,
+      "KGE": 0.855
+    },
+    {
+      "gauge_id": "57004",
+      "gauge_name": "Cynon at Abercynon",
+      "area_km2": 103.29,
+      "lat": 51.65,
+      "lon": -3.33,
+      "NSE": 0.885,
+      "KGE": 0.768
+    },
+    {
+      "gauge_id": "57005",
+      "gauge_name": "Taff at Pontypridd",
+      "area_km2": 451.69,
+      "lat": 51.6,
+      "lon": -3.33,
+      "NSE": 0.888,
+      "KGE": 0.744
+    },
+    {
+      "gauge_id": "58001",
+      "gauge_name": "Ogmore at Bridgend",
+      "area_km2": 157.78,
+      "lat": 51.5,
+      "lon": -3.58,
+      "NSE": 0.876,
+      "KGE": 0.738
+    },
+    {
+      "gauge_id": "59001",
+      "gauge_name": "Tawe at Ynystanglws",
+      "area_km2": 227.45,
+      "lat": 51.68,
+      "lon": -3.9,
+      "NSE": 0.839,
+      "KGE": 0.748
+    },
+    {
+      "gauge_id": "60002",
+      "gauge_name": "Cothi at Felin Mynachdy",
+      "area_km2": 298.73,
+      "lat": 51.88,
+      "lon": -4.17,
+      "NSE": 0.816,
+      "KGE": 0.647
+    },
+    {
+      "gauge_id": "60003",
+      "gauge_name": "Taf at Clog-y-Fran",
+      "area_km2": 216.43,
+      "lat": 51.82,
+      "lon": -4.56,
+      "NSE": 0.889,
+      "KGE": 0.86
+    },
+    {
+      "gauge_id": "60006",
+      "gauge_name": "Gwili at Glangwili",
+      "area_km2": 131.15,
+      "lat": 51.87,
+      "lon": -4.28,
+      "NSE": 0.841,
+      "KGE": 0.688
+    },
+    {
+      "gauge_id": "60010",
+      "gauge_name": "Tywi at Capel Dewi",
+      "area_km2": 1092.4,
+      "lat": 51.86,
+      "lon": -4.2,
+      "NSE": 0.867,
+      "KGE": 0.704
+    },
+    {
+      "gauge_id": "62001",
+      "gauge_name": "Teifi at Glanteifi",
+      "area_km2": 897.6,
+      "lat": 52.05,
+      "lon": -4.56,
+      "NSE": 0.908,
+      "KGE": 0.789
+    },
+    {
+      "gauge_id": "63001",
+      "gauge_name": "Ystwyth at Pont Llolwyn",
+      "area_km2": 170.1,
+      "lat": 52.38,
+      "lon": -4.07,
+      "NSE": 0.876,
+      "KGE": 0.795
+    },
+    {
+      "gauge_id": "65001",
+      "gauge_name": "Glaslyn at Beddgelert",
+      "area_km2": 66.96,
+      "lat": 53.01,
+      "lon": -4.1,
+      "NSE": 0.824,
+      "KGE": 0.762
+    },
+    {
+      "gauge_id": "65008",
+      "gauge_name": "Peris at Nant Peris",
+      "area_km2": 10.33,
+      "lat": 53.1,
+      "lon": -4.08,
+      "NSE": 0.665,
+      "KGE": 0.604
+    },
+    {
+      "gauge_id": "66001",
+      "gauge_name": "Clwyd at Pont-y-Cambwll",
+      "area_km2": 404.56,
+      "lat": 53.23,
+      "lon": -3.39,
+      "NSE": 0.933,
+      "KGE": 0.838
+    },
+    {
+      "gauge_id": "66011",
+      "gauge_name": "Conwy at Cwmlanerch",
+      "area_km2": 340.12,
+      "lat": 53.11,
+      "lon": -3.79,
+      "NSE": 0.852,
+      "KGE": 0.794
+    },
+    {
+      "gauge_id": "67006",
+      "gauge_name": "Alwen at Druid",
+      "area_km2": 185.48,
+      "lat": 52.98,
+      "lon": -3.43,
+      "NSE": 0.907,
+      "KGE": 0.908
+    },
+    {
+      "gauge_id": "67008",
+      "gauge_name": "Alyn at Pont-y-Capel",
+      "area_km2": 225.66,
+      "lat": 53.08,
+      "lon": -2.99,
+      "NSE": 0.928,
+      "KGE": 0.915
+    },
+    {
+      "gauge_id": "67015",
+      "gauge_name": "Dee at Manley Hall",
+      "area_km2": 1008.72,
+      "lat": 52.97,
+      "lon": -2.97,
+      "NSE": 0.954,
+      "KGE": 0.922
+    },
+    {
+      "gauge_id": "67018",
+      "gauge_name": "Dee at New Inn",
+      "area_km2": 53.38,
+      "lat": 52.86,
+      "lon": -3.67,
+      "NSE": 0.875,
+      "KGE": 0.815
+    },
+    {
+      "gauge_id": "69002",
+      "gauge_name": "Irwell at Adelphi Weir",
+      "area_km2": 552.18,
+      "lat": 53.49,
+      "lon": -2.27,
+      "NSE": 0.87,
+      "KGE": 0.915
+    },
+    {
+      "gauge_id": "7001",
+      "gauge_name": "Findhorn at Shenachie",
+      "area_km2": 415.59,
+      "lat": 57.38,
+      "lon": -3.95,
+      "NSE": 0.76,
+      "KGE": 0.775
+    },
+    {
+      "gauge_id": "7002",
+      "gauge_name": "Findhorn at Forres",
+      "area_km2": 781.77,
+      "lat": 57.6,
+      "lon": -3.64,
+      "NSE": 0.826,
+      "KGE": 0.856
+    },
+    {
+      "gauge_id": "7003",
+      "gauge_name": "Lossie at Sheriffmills",
+      "area_km2": 216.66,
+      "lat": 57.65,
+      "lon": -3.35,
+      "NSE": 0.884,
+      "KGE": 0.862
+    },
+    {
+      "gauge_id": "71001",
+      "gauge_name": "Ribble at Samlesbury",
+      "area_km2": 1144.7,
+      "lat": 53.77,
+      "lon": -2.62,
+      "NSE": 0.904,
+      "KGE": 0.906
+    },
+    {
+      "gauge_id": "72002",
+      "gauge_name": "Wyre at St Michaels",
+      "area_km2": 273.75,
+      "lat": 53.86,
+      "lon": -2.82,
+      "NSE": 0.852,
+      "KGE": 0.917
+    },
+    {
+      "gauge_id": "73010",
+      "gauge_name": "Leven at Newby Bridge",
+      "area_km2": 247.97,
+      "lat": 54.27,
+      "lon": -2.97,
+      "NSE": 0.975,
+      "KGE": 0.973
+    },
+    {
+      "gauge_id": "75003",
+      "gauge_name": "Derwent at Ouse Bridge",
+      "area_km2": 363.04,
+      "lat": 54.68,
+      "lon": -3.24,
+      "NSE": 0.943,
+      "KGE": 0.92
+    },
+    {
+      "gauge_id": "76007",
+      "gauge_name": "Eden at Sheepmount",
+      "area_km2": 2276.0,
+      "lat": 54.9,
+      "lon": -2.95,
+      "NSE": 0.949,
+      "KGE": 0.929
+    },
+    {
+      "gauge_id": "78003",
+      "gauge_name": "Annan at Brydekirk",
+      "area_km2": 925.0,
+      "lat": 55.02,
+      "lon": -3.27,
+      "NSE": 0.927,
+      "KGE": 0.953
+    },
+    {
+      "gauge_id": "79002",
+      "gauge_name": "Nith at Friars Carse",
+      "area_km2": 797.7,
+      "lat": 55.15,
+      "lon": -3.69,
+      "NSE": 0.903,
+      "KGE": 0.902
+    },
+    {
+      "gauge_id": "79003",
+      "gauge_name": "Nith at Hall Bridge",
+      "area_km2": 153.01,
+      "lat": 55.39,
+      "lon": -4.08,
+      "NSE": 0.841,
+      "KGE": 0.915
+    },
+    {
+      "gauge_id": "79005",
+      "gauge_name": "Cluden Water at Fiddlers Ford",
+      "area_km2": 237.21,
+      "lat": 55.1,
+      "lon": -3.68,
+      "NSE": 0.879,
+      "KGE": 0.874
+    },
+    {
+      "gauge_id": "79006",
+      "gauge_name": "Nith at Drumlanrig",
+      "area_km2": 469.03,
+      "lat": 55.27,
+      "lon": -3.8,
+      "NSE": 0.882,
+      "KGE": 0.878
+    },
+    {
+      "gauge_id": "80001",
+      "gauge_name": "Urr at Dalbeattie",
+      "area_km2": 197.07,
+      "lat": 54.93,
+      "lon": -3.84,
+      "NSE": 0.881,
+      "KGE": 0.882
+    },
+    {
+      "gauge_id": "8004",
+      "gauge_name": "Avon at Delnashaugh",
+      "area_km2": 540.7,
+      "lat": 57.4,
+      "lon": -3.36,
+      "NSE": 0.765,
+      "KGE": 0.723
+    },
+    {
+      "gauge_id": "8005",
+      "gauge_name": "Spey at Boat of Garten",
+      "area_km2": 1261.31,
+      "lat": 57.25,
+      "lon": -3.75,
+      "NSE": 0.87,
+      "KGE": 0.834
+    },
+    {
+      "gauge_id": "8006",
+      "gauge_name": "Spey at Boat o Brig",
+      "area_km2": 2852.4,
+      "lat": 57.55,
+      "lon": -3.14,
+      "NSE": 0.878,
+      "KGE": 0.869
+    },
+    {
+      "gauge_id": "82001",
+      "gauge_name": "Girvan at Robstone",
+      "area_km2": 243.63,
+      "lat": 55.26,
+      "lon": -4.81,
+      "NSE": 0.87,
+      "KGE": 0.871
+    },
+    {
+      "gauge_id": "84004",
+      "gauge_name": "Clyde at Sills of Clyde",
+      "area_km2": 742.28,
+      "lat": 55.66,
+      "lon": -3.71,
+      "NSE": 0.928,
+      "KGE": 0.919
+    },
+    {
+      "gauge_id": "84012",
+      "gauge_name": "White Cart Water at Hawkhead",
+      "area_km2": 236.26,
+      "lat": 55.84,
+      "lon": -4.4,
+      "NSE": 0.876,
+      "KGE": 0.856
+    },
+    {
+      "gauge_id": "84016",
+      "gauge_name": "Luggie Water at Condorrat",
+      "area_km2": 35.34,
+      "lat": 55.93,
+      "lon": -4.02,
+      "NSE": 0.867,
+      "KGE": 0.853
+    },
+    {
+      "gauge_id": "84017",
+      "gauge_name": "Black Cart Water at Milliken Park",
+      "area_km2": 103.16,
+      "lat": 55.83,
+      "lon": -4.54,
+      "NSE": 0.936,
+      "KGE": 0.926
+    },
+    {
+      "gauge_id": "84018",
+      "gauge_name": "Clyde at Tulliford Mill",
+      "area_km2": 938.38,
+      "lat": 55.64,
+      "lon": -3.76,
+      "NSE": 0.926,
+      "KGE": 0.934
+    },
+    {
+      "gauge_id": "85001",
+      "gauge_name": "Leven at Linnbrane",
+      "area_km2": 786.09,
+      "lat": 55.99,
+      "lon": -4.58,
+      "NSE": 0.934,
+      "KGE": 0.936
+    },
+    {
+      "gauge_id": "9002",
+      "gauge_name": "Deveron at Muiresk",
+      "area_km2": 961.43,
+      "lat": 57.54,
+      "lon": -2.49,
+      "NSE": 0.894,
+      "KGE": 0.865
+    },
+    {
+      "gauge_id": "94001",
+      "gauge_name": "Ewe at Poolewe",
+      "area_km2": 441.2,
+      "lat": 57.76,
+      "lon": -5.6,
+      "NSE": 0.939,
+      "KGE": 0.951
+    }
+  ]
+}

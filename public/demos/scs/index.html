@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridCN HUC12 — Interactive Land-Use Change Runoff Simulator</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="btn btn-secondary" style="text-decoration:none;">← Portfolio</a>
+      <div class="brand-badge">GridCN</div>
+      <div>
+        <h1>HUC12 Land-Use Change Runoff Simulator</h1>
+        <p class="subtitle">Weighted-Q Per-Cell NRCS SCS Curve Number &amp; Unit Hydrograph • Dungeness Basin, WA</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="hint-pill">Click any HUC12 to switch • Click any pixel to inspect • Draw polygon to edit land use</span>
+      <button id="btnExportHydroCsv" class="btn btn-secondary" title="Download hydrograph time series as CSV">Hydrograph CSV</button>
+      <button id="btnExportSummaryCsv" class="btn btn-secondary" title="Download summary metrics as CSV">Summary CSV</button>
+      <button id="btnExportChartPng" class="btn btn-primary" title="Save hydrograph chart as PNG">Save Chart PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: FULL INTERACTIVE GOOGLE MAP -->
+    <section class="map-pane">
+      <div id="map"></div>
+
+      <!-- Floating Map Layer & Drawing Toolbar -->
+      <div class="map-toolbar">
+        <div class="toolbar-group">
+          <label for="basemapSelect">Google Map</label>
+          <select id="basemapSelect">
+            <option value="hybrid" selected>Google Hybrid</option>
+            <option value="satellite">Google Satellite</option>
+            <option value="terrain">Google Terrain</option>
+            <option value="roadmap">Google Streets</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <label for="overlaySelect">Raster Overlay</label>
+          <select id="overlaySelect">
+            <option value="delta_cn" selected>Scenario ΔCN</option>
+            <option value="baseline_cn">Baseline CN (30–100)</option>
+            <option value="scenario_pe">Per-Cell Runoff Pe (mm)</option>
+            <option value="hsg">Soil Group (HSG A–D)</option>
+            <option value="nlcd">NLCD Land Cover</option>
+            <option value="none">None (Map Only)</option>
+          </select>
+        </div>
+        <div class="toolbar-group opacity-group">
+          <label for="opacitySlider">Opacity <span id="opacityVal">72%</span></label>
+          <input id="opacitySlider" type="range" min="0" max="100" value="72" />
+        </div>
+        <div class="toolbar-actions">
+          <button id="btnDrawPolygon" class="btn btn-accent">Draw Polygon</button>
+          <button id="btnClearDrawn" class="btn btn-ghost" disabled>Clear Drawn</button>
+        </div>
+      </div>
+
+      <!-- Drawing Status Banner -->
+      <div id="drawBanner" class="draw-banner hidden">
+        <span><strong>Drawing Mode:</strong> Click points on the map to outline a land-use change zone.</span>
+        <div>
+          <button id="btnFinishDraw" class="btn btn-primary btn-sm">Finish Polygon</button>
+          <button id="btnCancelDraw" class="btn btn-ghost btn-sm">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Colorbar Legend -->
+      <div id="mapLegend" class="map-legend"></div>
+    </section>
+
+    <!-- RIGHT: CONTROLS & FULL HYDROLOGIC OUTPUT -->
+    <aside class="dashboard-pane">
+      <!-- Controls Panel -->
+      <div class="card controls-card">
+        <div class="card-header">
+          <h2>1. Watershed &amp; Land-Use Scenario</h2>
+          <span id="computeTimeBadge" class="badge-ok">Ready</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="hucSelect">Active HUC12 Watershed (or click on map)</label>
+            <select id="hucSelect"></select>
+          </div>
+
+          <div class="field full checkbox-row">
+            <label class="toggle">
+              <input id="chkClearcut" type="checkbox" checked />
+              <span>Apply Commercial Clearcut Parcels (<code>20cut_commercial.shp</code>)</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="targetNlcdSelect">Target Land Cover (Soil-Aware)</label>
+            <select id="targetNlcdSelect">
+              <option value="31" selected>31 — Barren / Clearcut</option>
+              <option value="52">52 — Shrub / Scrub</option>
+              <option value="71">71 — Grassland / Herbaceous</option>
+              <option value="22">22 — Developed, Low Intensity</option>
+              <option value="24">24 — Developed, High Intensity</option>
+              <option value="42">42 — Evergreen Forest (Reforest)</option>
+            </select>
+          </div>
+
+          <div class="field checkbox-align">
+            <label class="toggle">
+              <input id="chkOnlyForest" type="checkbox" checked />
+              <span>Modify forest pixels only (NLCD 41–43)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card controls-card">
+        <div class="card-header">
+          <h2>2. Storm &amp; Hydrologic Parameters</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="stormTypeSelect">NRCS 24-hr Storm Distribution</label>
+            <select id="stormTypeSelect">
+              <option value="IA" selected>Type IA — Pacific NW (Coastal WA)</option>
+              <option value="I">Type I — Pacific Maritime</option>
+              <option value="II">Type II — Standard CONUS</option>
+              <option value="III">Type III — Gulf / Atlantic</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rainSlider">24-hr Storm Depth: <strong id="rainVal">100 mm</strong></label>
+            <input id="rainSlider" type="range" min="25" max="250" step="5" value="100" />
+          </div>
+
+          <div class="field">
+            <label for="amcSelect">Antecedent Moisture (AMC)</label>
+            <select id="amcSelect">
+              <option value="I">AMC I — Dry</option>
+              <option value="II" selected>AMC II — Normal</option>
+              <option value="III">AMC III — Wet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="iaSelect">Initial Abstraction (Ia / S)</label>
+            <select id="iaSelect">
+              <option value="0.20" selected>0.20 (Classic TR-55)</option>
+              <option value="0.05">0.05 (Updated NRCS)</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="lagSelect">Watershed Lag Method</label>
+            <select id="lagSelect">
+              <option value="nrcs_cn" selected>NRCS CN-Sensitive Lag (captures faster runoff timing)</option>
+              <option value="kirpich">Kirpich Tc (fixed geometry — isolates runoff volume)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Output: KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Peak Discharge (Qp)</div>
+          <div class="kpi-value" id="kpiPeak">—</div>
+          <div class="kpi-sub" id="kpiPeakSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Runoff Depth &amp; Volume</div>
+          <div class="kpi-value" id="kpiRunoff">—</div>
+          <div class="kpi-sub" id="kpiRunoffSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mean Curve Number</div>
+          <div class="kpi-value" id="kpiCn">—</div>
+          <div class="kpi-sub" id="kpiCnSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Time to Peak (Tp)</div>
+          <div class="kpi-value" id="kpiTp">—</div>
+          <div class="kpi-sub" id="kpiTpSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Modified Area</div>
+          <div class="kpi-value" id="kpiModArea">—</div>
+          <div class="kpi-sub" id="kpiModAreaSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Weighted-Q vs Composite CN</div>
+          <div class="kpi-value" id="kpiWqDiff">—</div>
+          <div class="kpi-sub" id="kpiWqSub">—</div>
+        </div>
+      </div>
+
+      <!-- Full Output: Interactive Hydrograph -->
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2>Runoff Hydrograph &amp; Hyetograph</h2>
+          <span id="massBalanceBadge" class="badge-ok">Mass Balance: 100.00%</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="hydrographChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Full Output: Soil-Group Breakdown & Watershed Summary Table -->
+      <div class="card table-card">
+        <div class="card-header">
+          <h2>Soil-Aware Reassignment Breakdown (HSG A–D)</h2>
+          <span id="watershedMetaBadge" class="badge-muted">—</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Soil Group (HSG)</th>
+              <th>Assigned CN</th>
+              <th>Modified Area (km²)</th>
+              <th>Modified Pixels</th>
+            </tr>
+          </thead>
+          <tbody id="hsgTableBody"></tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Leaflet JS & Chart.js -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="js/scs_engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
