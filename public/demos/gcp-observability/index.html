@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP Agent Observability Studio — OpenTelemetry GenAI, Cloud Trace, GCS, DLP, GMP &amp; BigQuery</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="btn btn-sm" style="text-decoration:none;">← Portfolio</a>
+      <div class="brand-icon">GCP</div>
+      <div>
+        <h1>GCP Agent Observability Studio</h1>
+        <span class="sub">OpenTelemetry GenAI · Cloud Trace · GCS &gt;256 KiB Offload · Model Armor/DLP · GMP · Vertex Eval · BigQuery</span>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="scenarioSelect" class="btn btn-sm" aria-label="Select captured GCP scenario"></select>
+      <button class="trace-pill" onclick="window.copyTraceId()" title="Click to copy active trace_id exported to adrian-cole-demo Cloud Trace">
+        <span class="trace-dot"></span>
+        <span id="tracePillText">Loading trace…</span>
+      </button>
+      <button class="btn btn-sm" onclick="window.exportTraceJson()">Export Trace JSON</button>
+      <a class="btn btn-sm" href="https://github.com/assortednuggets/AJC-Demo" target="_blank" rel="noreferrer">GitHub Repo</a>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="window.showTab('blueprint', this)">1. Interactive GCP Architecture Blueprint</button>
+    <button class="tab" onclick="window.showTab('trace', this)">2. Cloud Trace Explorer &amp; GCS Offload</button>
+    <button class="tab" onclick="window.showTab('guardrails', this)">3. Model Armor &amp; Cloud DLP Guardrails</button>
+    <button class="tab" onclick="window.showTab('metrics', this)">4. Monitoring, GMP PromQL &amp; Error Reporting</button>
+    <button class="tab" onclick="window.showTab('analytics', this)">5. Vertex AI Evaluation &amp; BigQuery Analytics</button>
+  </nav>
+
+  <main class="wrap">
+    <div class="banner">
+      <div>
+        <strong>Captured Real GCP Telemetry ($0.00/mo Portfolio Mode):</strong>
+        6 multi-scenario runs executed with <strong>FastAPI + LangGraph + real 332 KB UK-LSTM ONNX model</strong> and exported <strong>live</strong> to
+        <code>adrian-cole-demo</code> Cloud Trace &amp; Cloud Logging. Switch scenarios above to follow any <code>trace_id</code> across all 5 tabs.
+      </div>
+      <span class="badge b-green">LIVE GCP EXPORTED · ZERO ABUSE RISK</span>
+    </div>
+
+    <div id="kpiStrip" class="kpi-strip"></div>
+
+    <!-- TAB 1: INTERACTIVE GOOGLE CLOUD ARCHITECTURE BLUEPRINT -->
+    <section id="tab-blueprint">
+      <div class="blueprint-layout">
+        <div class="card">
+          <div class="map-toolbar">
+            <div>
+              <h2>Interactive Google Cloud Architecture Blueprint (Hover &amp; Click Any Component)</h2>
+              <div class="muted">Styled after Google Cloud Architecture Center manuals — hover servers, disks, shields &amp; pipelines for live metrics, or click to inspect exact build code.</div>
+            </div>
+            <button id="btnPlayFlow" class="btn btn-primary btn-sm" onclick="window.playTraceFlow()">▶ Play Trace Flow</button>
+          </div>
+
+          <div class="layer-pills" style="margin-bottom:10px;">
+            <button class="pill active" onclick="window.setLayer('all', this)">All Stack Layers</button>
+            <button class="pill" onclick="window.setLayer('tracing', this)">OTel Tracing &amp; ONNX MCP</button>
+            <button class="pill" onclick="window.setLayer('guardrails', this)">Model Armor &amp; Cloud DLP</button>
+            <button class="pill" onclick="window.setLayer('gcs', this)">GCS &gt;256 KiB Offload</button>
+            <button class="pill" onclick="window.setLayer('metrics', this)">Monitoring, GMP &amp; Errors</button>
+            <button class="pill" onclick="window.setLayer('analytics', this)">Vertex Eval &amp; BigQuery</button>
+          </div>
+
+          <div id="blueprintWrap" class="blueprint-canvas-wrap">
+            <svg id="blueprintSvg" class="blueprint-svg" viewBox="0 0 940 578" role="img" aria-label="Interactive Google Cloud Agent Observability Blueprint"></svg>
+            <div id="bpTooltip" class="bp-tooltip"></div>
+          </div>
+
+          <div style="margin-top:12px;padding:10px 12px;background:var(--alt);border:1px solid var(--border);border-radius:8px;font-size:12.5px;">
+            <strong>Active Scenario Agent Output:</strong>
+            <span id="activeAnswerText" class="muted"></span>
+          </div>
+        </div>
+
+        <aside id="nodeDrawer" class="card drawer"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLOUD TRACE EXPLORER & GCS OFFLOAD -->
+    <section id="tab-trace" style="display:none;">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2>Cloud Trace Explorer — End-to-End Agent Span Waterfall</h2>
+            <p class="muted" style="margin-top:0;">Click any span below to inspect OpenTelemetry GenAI semantic conventions, token counts, and MCP tool latency.</p>
+            <div id="waterfallList"></div>
+          </div>
+
+          <div id="hydroCard" class="card" style="display:none;">
+            <h2>Real UK-LSTM ONNX Inference Output (Captured Inside MCP Tool Span)</h2>
+            <div id="hydroMeta" class="muted" style="margin-bottom:8px;"></div>
+            <svg id="hydroSvg" class="chart-svg" viewBox="0 0 600 190"></svg>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Span Attributes &amp; Events Inspector</h2>
+            <div id="spanDetail"></div>
+          </div>
+
+          <div class="card">
+            <h2>Cloud Storage (GCS) Large Payload Offload (&gt;256 KiB Limit)</h2>
+            <div id="gcsOffloadBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODEL ARMOR & CLOUD DLP GUARDRAILS -->
+    <section id="tab-guardrails" style="display:none;">
+      <div class="card">
+        <h2>Inline Guardrail Layer — Model Armor (Prompt Injection) &amp; Cloud DLP (PII Redaction)</h2>
+        <div id="guardrailVerdictHeader" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;"></div>
+        <div class="grid-2">
+          <div>
+            <h3>1. Raw Incoming Prompt</h3>
+            <div id="rawPromptBox" class="diff-box"></div>
+          </div>
+          <div>
+            <h3>2. Cloud DLP Sanitized Prompt (Before Logging / LLM)</h3>
+            <div id="sanitizedPromptBox" class="diff-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Cloud DLP Detected InfoTypes</h2>
+          <table>
+            <thead><tr><th>InfoType</th><th>Likelihood</th><th>Masked Quote</th></tr></thead>
+            <tbody id="dlpFindingsBody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Correlated Guardrail Audit Log (Cloud Logging)</h2>
+          <div id="guardrailAuditJson" class="code-light"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MONITORING, GMP PROMQL, LOGS & ERROR REPORTING -->
+    <section id="tab-metrics" style="display:none;">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Google Cloud Managed Service for Prometheus (GMP) — PromQL &amp; /metrics</h2>
+          <div id="promqlChips" class="layer-pills" style="margin-bottom:10px;"></div>
+          <div id="promqlQueryBox" class="code-block"></div>
+          <div id="promqlNote" class="muted" style="margin-bottom:10px;"></div>
+          <h3>Real Scraped Prometheus <code>/metrics</code> Output</h3>
+          <div id="promScrapeBox" class="code-light"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Cloud Logging — Trace-Correlated Structured JSON Logs</h2>
+            <div class="muted" style="margin-bottom:10px;">Filter: <code id="logsTraceLabel"></code></div>
+            <div id="logsList"></div>
+          </div>
+
+          <div class="card">
+            <h2>Cloud Error Reporting — Grouped Python Stack Trace</h2>
+            <div id="errorReportingBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: VERTEX AI EVALUATION & BIGQUERY ANALYTICS -->
+    <section id="tab-analytics" style="display:none;">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Vertex AI GenAI Evaluation Service — Active Trace Scorecard</h2>
+          <div id="evalHeader" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;"></div>
+          <div id="evalBars"></div>
+          <div id="evalExplanation" class="muted" style="padding:10px 12px;background:var(--alt);border-radius:8px;border:1px solid var(--border);margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Evaluation Comparison Across All 6 Captured Runs</h2>
+          <p class="muted" style="margin-top:0;">Click any row to switch the active scenario &amp; <code>trace_id</code>.</p>
+          <table>
+            <thead><tr><th>Scenario</th><th>Ground.</th><th>Tool-Use</th><th>Coher.</th><th>Verdict</th></tr></thead>
+            <tbody id="allEvalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>BigQuery Log Analytics — Cost Attribution, Latency &amp; Drift Warehouse</h2>
+        <div class="code-block">SELECT client_id, user_tier, model, COUNT(*) AS total_runs,
+       SUM(input_tokens + output_tokens) AS total_tokens,
+       ROUND(APPROX_QUANTILES(total_latency_ms, 100)[OFFSET(95)], 1) AS p95_latency_ms,
+       ROUND(AVG(eval_tool_accuracy), 2) AS avg_tool_accuracy,
+       ROUND(SUM(estimated_cost_usd), 6) AS total_cost_usd
+FROM `adrian-cole-demo.agent_telemetry.agent_runs`
+GROUP BY client_id, user_tier, model ORDER BY total_cost_usd DESC;</div>
+        <table>
+          <thead>
+            <tr><th>Client / Tier</th><th>Model</th><th>Runs</th><th>Tokens</th><th>p95 Latency</th><th>Avg Tool Eval</th><th>GCS Offload</th><th>Cost (USD)</th></tr>
+          </thead>
+          <tbody id="bqCostBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/blueprint_data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

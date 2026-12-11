@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="GCP Agent Observability Studio Interactive Blueprint Preview">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1a73e8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#f8fbff"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+
+  <!-- Header Strip -->
+  <rect x="0" y="0" width="800" height="50" fill="#0f172a"/>
+  <circle cx="24" cy="25" r="6" fill="#34a853"/>
+  <text x="40" y="30" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700" fill="#ffffff">GCP Agent Observability Studio — OpenTelemetry GenAI Blueprint</text>
+  <rect x="615" y="13" width="168" height="24" rx="12" fill="#188038"/>
+  <text x="699" y="29" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#ffffff">LIVE GCP · $0.00/MO</text>
+
+  <!-- Swimlanes -->
+  <rect x="20" y="68" width="210" height="356" rx="10" fill="#e8f0fe55" stroke="#93c5fd" stroke-dasharray="5 4"/>
+  <text x="32" y="88" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#174ea6">1. RUNTIME &amp; GUARDRAILS</text>
+
+  <rect x="256" y="68" width="246" height="356" rx="10" fill="#e6f4ea55" stroke="#86efac" stroke-dasharray="5 4"/>
+  <text x="268" y="88" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#137333">2. GOOGLE CLOUD OBSERVABILITY</text>
+
+  <rect x="528" y="68" width="252" height="356" rx="10" fill="#f3e8ff55" stroke="#c4b5fd" stroke-dasharray="5 4"/>
+  <text x="540" y="88" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#5b21b6">3. VERTEX EVAL &amp; BIGQUERY</text>
+
+  <!-- Connecting Pipes -->
+  <g fill="none" stroke-width="2.2">
+    <path d="M 214 140 C 238 140, 240 132, 272 132" stroke="#d93025"/>
+    <path d="M 214 238 C 242 238, 242 132, 272 132" stroke="#1a73e8"/>
+    <path d="M 214 238 C 242 238, 242 292, 272 292" stroke="#188038"/>
+    <path d="M 214 352 C 242 352, 242 212, 272 212" stroke="#c26401"/>
+    <path d="M 486 132 C 510 132, 514 176, 544 176" stroke="#6d28d9"/>
+    <path d="M 486 212 C 510 212, 514 176, 544 176" stroke="#c26401"/>
+    <path d="M 486 368 C 510 368, 514 322, 544 322" stroke="#1a73e8"/>
+  </g>
+
+  <!-- Column 1 Nodes -->
+  <g font-family="Inter, sans-serif">
+    <rect x="34" y="104" width="180" height="72" rx="8" fill="#fff" stroke="#d93025" stroke-width="1.8"/>
+    <text x="48" y="130" font-size="12.5" font-weight="800" fill="#0f172a">Model Armor + DLP</text>
+    <text x="48" y="148" font-size="10.5" fill="#475569">PII Redaction &amp; Injection Shield</text>
+    <text x="48" y="165" font-family="monospace" font-size="9.5" fill="#d93025">BLOCK · score 0.96</text>
+
+    <rect x="34" y="196" width="180" height="84" rx="8" fill="#fff" stroke="#1a73e8" stroke-width="2"/>
+    <text x="48" y="222" font-size="12.5" font-weight="800" fill="#0f172a">Cloud Run / GKE</text>
+    <text x="48" y="240" font-size="10.5" fill="#475569">FastAPI + LangGraph + OTel</text>
+    <text x="48" y="260" font-family="monospace" font-size="9.5" fill="#1a73e8">GenAI SemConv · 32 spans</text>
+
+    <rect x="34" y="302" width="180" height="96" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="48" y="328" font-size="12.5" font-weight="800" fill="#0f172a">MCP + UK-LSTM ONNX</text>
+    <text x="48" y="346" font-size="10.5" fill="#475569">Real 332 KB Model + EA Data</text>
+    <text x="48" y="366" font-family="monospace" font-size="9.5" fill="#0f766e">Thames +33.54% in 30.8 ms</text>
+    <text x="48" y="384" font-family="monospace" font-size="9.5" fill="#475569">onnxruntime-cpu · $0 GPU</text>
+  </g>
+
+  <!-- Column 2 Nodes -->
+  <g font-family="Inter, sans-serif">
+    <rect x="272" y="102" width="214" height="62" rx="8" fill="#fff" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="286" y="126" font-size="12.5" font-weight="800" fill="#0f172a">Cloud Trace Explorer</text>
+    <text x="286" y="144" font-family="monospace" font-size="9.5" fill="#1a73e8">LIVE exported · adrian-cole-demo</text>
+
+    <rect x="272" y="180" width="214" height="64" rx="8" fill="#fff" stroke="#c26401" stroke-width="1.8"/>
+    <text x="286" y="204" font-size="12.5" font-weight="800" fill="#0f172a">Cloud Storage (GCS)</text>
+    <text x="286" y="222" font-family="monospace" font-size="9.5" fill="#c26401">&gt;256 KiB WFD GeoJSON Offload</text>
+
+    <rect x="272" y="260" width="214" height="64" rx="8" fill="#fff" stroke="#188038" stroke-width="1.8"/>
+    <text x="286" y="284" font-size="12.5" font-weight="800" fill="#0f172a">Cloud Monitoring + GMP</text>
+    <text x="286" y="302" font-family="monospace" font-size="9.5" fill="#188038">PromQL p95 Latency &amp; Token Burn</text>
+
+    <rect x="272" y="340" width="214" height="64" rx="8" fill="#fff" stroke="#d93025" stroke-width="1.8"/>
+    <text x="286" y="364" font-size="12.5" font-weight="800" fill="#0f172a">Cloud Logging + Errors</text>
+    <text x="286" y="382" font-family="monospace" font-size="9.5" fill="#d93025">trace_id Logs + 504 Stack Group</text>
+  </g>
+
+  <!-- Column 3 Nodes -->
+  <g font-family="Inter, sans-serif">
+    <rect x="544" y="122" width="220" height="106" rx="8" fill="#fff" stroke="#6d28d9" stroke-width="1.8"/>
+    <text x="558" y="148" font-size="12.5" font-weight="800" fill="#0f172a">Vertex AI GenAI Eval</text>
+    <text x="558" y="166" font-size="10.5" fill="#475569">Groundedness · Tool-Use · Safety</text>
+    <rect x="558" y="180" width="190" height="10" rx="5" fill="#e2e8f0"/>
+    <rect x="558" y="180" width="182" height="10" rx="5" fill="#188038"/>
+    <text x="558" y="210" font-family="monospace" font-size="10" fill="#6d28d9">Avg Composite: 4.79 / 5.0</text>
+
+    <rect x="544" y="264" width="220" height="122" rx="8" fill="#fff" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="558" y="290" font-size="12.5" font-weight="800" fill="#0f172a">BigQuery Log Analytics</text>
+    <text x="558" y="308" font-size="10.5" fill="#475569">Cost Attribution &amp; Drift SQL</text>
+    <text x="558" y="332" font-family="monospace" font-size="9.5" fill="#0f172a">env-agency-uk · $0.000516</text>
+    <text x="558" y="350" font-family="monospace" font-size="9.5" fill="#0f172a">defra-flood-ops · $0.000834</text>
+    <text x="558" y="368" font-family="monospace" font-size="9.5" fill="#1a73e8">severn-trent · 8,218 tokens</text>
+  </g>
+</svg>

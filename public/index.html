@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adrian Cole — Interactive Demos: LoRA, Hybrid RAG, Fine-Tuning, LSTM &amp; Geospatial AI</title>
+  <title>Adrian Cole — Interactive Demos: GCP Agent Observability, LoRA, Hybrid RAG, LSTM &amp; Geospatial AI</title>
   <link rel="stylesheet" href="css/portfolio.css" />
 </head>
 <body>
@@ -14,47 +14,87 @@
       <div class="logo">
         <span class="logo-dot"></span>
         <span>ADRIAN <strong>COLE</strong></span>
-        <span class="logo-tag">AI, LoRA/RAG &amp; Geospatial Demos</span>
+        <span class="logo-tag">GCP AI, LoRA/RAG &amp; Geospatial Demos</span>
       </div>
       <nav class="nav-links">
-        <a href="#loracle-demo">01 LoRAcle Studio</a>
-        <a href="#uk-lstm-demo">02 UK LSTM</a>
-        <a href="#scs-demo">03 SCS Runoff</a>
-        <a href="#debris-flow">04 Debris Flow</a>
-        <a href="#peatland">05 Peatland OPTRAM</a>
+        <a href="#gcp-obs-demo">01 GCP Agent Ops</a>
+        <a href="#loracle-demo">02 LoRAcle Studio</a>
+        <a href="#uk-lstm-demo">03 UK LSTM</a>
+        <a href="#scs-demo">04 SCS Runoff</a>
+        <a href="#debris-flow">05 Debris Flow</a>
+        <a href="#peatland">06 Peatland OPTRAM</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <div class="hero-kicker">HYBRID RAG &amp; LoRA FINE-TUNING • NEURAL LSTM • GEOSPATIAL &amp; HYDROLOGIC AI</div>
-      <h1>Interactive Showcase: Hybrid RAG, LoRA Fine-Tuning, LSTM &amp; Geospatial AI</h1>
+      <div class="hero-kicker">GCP AGENT OBSERVABILITY (OTEL) • HYBRID RAG &amp; LoRA • NEURAL LSTM • GEOSPATIAL AI</div>
+      <h1>Interactive Showcase: GCP Agent Observability, Hybrid RAG, LoRA, LSTM &amp; Geospatial AI</h1>
       <p class="hero-lead">
         Click any project below to launch the live browser simulation or explore high-resolution
-        remote-sensing outputs. Built with LoRAcle Studio (Hybrid Full-Text + Vector RAG &amp; Apple MLX LoRA),
-        NeuralHydrology LSTM (ONNX Web), Python, NRCS TR-55/NEH-630, Debris-Flow Hazard Modeling, and Sentinel-2 OPTRAM.
+        remote-sensing outputs. Built with Google Cloud Observability (OpenTelemetry GenAI, Cloud Trace,
+        GCS Payload Offload, Model Armor/DLP, GMP &amp; BigQuery), LoRAcle Studio (Hybrid RAG &amp; Apple MLX LoRA),
+        NeuralHydrology LSTM (ONNX Web), NRCS TR-55/NEH-630, Debris-Flow Hazard Modeling, and Sentinel-2 OPTRAM.
       </p>
       <div class="hero-metrics">
-        <div class="metric-pill"><strong>5</strong> Interactive Case Studies</div>
-        <div class="metric-pill"><strong>4</strong> Live Interactive Web Models</div>
+        <div class="metric-pill"><strong>6</strong> Interactive Case Studies</div>
+        <div class="metric-pill"><strong>5</strong> Live Interactive Web Models</div>
         <div class="metric-pill"><strong>200</strong> UK Catchments (ONNX LSTM)</div>
       </div>
     </div>
   </section>
 
   <main class="container showcase-list">
-    <!-- 01: LoRAcle STUDIO DEMO -->
+    <!-- 01: GCP AGENT OBSERVABILITY STUDIO -->
+    <article id="gcp-obs-demo" class="project-card">
+      <a class="card-media" href="demos/gcp-observability/index.html" aria-label="Launch GCP Agent Observability Studio Interactive Blueprint Demo">
+        <img src="assets/previews/gcp_observability_preview.svg" alt="GCP Agent Observability Studio — OpenTelemetry GenAI, Cloud Trace, GCS, Model Armor/DLP, GMP &amp; BigQuery" loading="eager" />
+        <div class="media-overlay">
+          <span class="play-pill">▶ Launch Interactive GCP Blueprint Demo</span>
+        </div>
+        <span class="card-badge badge-live">LIVE GCP OTEL DEMO</span>
+      </a>
+      <div class="card-body">
+        <div class="card-index">01 / GOOGLE CLOUD AI AGENT OBSERVABILITY</div>
+        <h2>GCP Agent Observability Studio — OpenTelemetry GenAI, Cloud Trace, GCS Offload, Guardrails &amp; BigQuery</h2>
+        <p>
+          End-to-end production Google Cloud Observability showcase wrapping the real 332 KB UK-LSTM ONNX model
+          and hydrologic data-ingestion MCP tools inside a FastAPI + LangGraph agent instrumented with OpenTelemetry
+          GenAI semantic conventions. Explore an interactive Google Cloud Architecture Blueprint (hover &amp; click
+          every server, disk, shield &amp; pipeline) backed by 6 real multi-scenario runs exported live to
+          <code>adrian-cole-demo</code> Cloud Trace &amp; Cloud Logging.
+        </p>
+        <div class="stat-strip">
+          <div><span>Live GCP Capture</span><strong>6 Runs • 32 OTel Spans</strong></div>
+          <div><span>Real ONNX Tool</span><strong>Thames +33.5% (31 ms)</strong></div>
+          <div><span>Ongoing Hosting</span><strong>$0.00/mo (Zero Abuse)</strong></div>
+        </div>
+        <div class="tech-tags">
+          <span>OpenTelemetry GenAI</span>
+          <span>Cloud Trace &amp; Logging</span>
+          <span>GCS &gt;256 KiB Offload</span>
+          <span>Model Armor &amp; Cloud DLP</span>
+          <span>GMP PromQL &amp; BigQuery</span>
+          <span>Vertex AI Evaluation</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="demos/gcp-observability/index.html">Launch Interactive Blueprint →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02: LoRAcle STUDIO DEMO -->
     <article id="loracle-demo" class="project-card">
       <a class="card-media" href="demos/loracle/index.html" aria-label="Launch LoRAcle Studio Interactive Hybrid RAG and LoRA Demo">
-        <img src="assets/previews/loracle_preview.svg" alt="LoRAcle Studio — Full-Text & Vector RAG, Smart Ingestion & Local LoRA Fine-Tuning" loading="eager" />
+        <img src="assets/previews/loracle_preview.svg" alt="LoRAcle Studio — Full-Text & Vector RAG, Smart Ingestion & Local LoRA Fine-Tuning" loading="lazy" />
         <div class="media-overlay">
           <span class="play-pill">▶ Launch Live LoRAcle Studio Demo</span>
         </div>
         <span class="card-badge badge-live">LIVE RAG + LoRA DEMO</span>
       </a>
       <div class="card-body">
-        <div class="card-index">01 / HYBRID FULL-TEXT &amp; VECTOR RAG + LoRA</div>
+        <div class="card-index">02 / HYBRID FULL-TEXT &amp; VECTOR RAG + LoRA</div>
         <h2>LoRAcle Studio — Full-Text &amp; Vector RAG, Smart Ingestion &amp; Local LoRA Fine-Tuning</h2>
         <p>
           Desktop-first AI reference studio combining SQLite FTS5 (BM25 exact keyword/formula search),
@@ -82,7 +122,7 @@
       </div>
     </article>
 
-    <!-- 02: UK NEURALHYDROLOGY LSTM DEMO -->
+    <!-- 03: UK NEURALHYDROLOGY LSTM DEMO -->
     <article id="uk-lstm-demo" class="project-card">
       <a class="card-media" href="demos/uk-lstm/index.html" aria-label="Launch UK Catchment LSTM Rainfall-Runoff Simulator">
         <img src="assets/previews/uk_lstm_preview.png" alt="UK Catchment LSTM Rainfall-Runoff Simulator with ONNX Live Scenario and WFD Overlay" loading="lazy" />
@@ -92,7 +132,7 @@
         <span class="card-badge badge-live">LIVE ONNX AI DEMO</span>
       </a>
       <div class="card-body">
-        <div class="card-index">02 / UK DEEP LEARNING HYDROLOGY</div>
+        <div class="card-index">03 / UK DEEP LEARNING HYDROLOGY</div>
         <h2>UK Catchment LSTM Rainfall-Runoff Simulator (CAMELS-GB v2)</h2>
         <p>
           Regional NeuralHydrology CudaLSTM trained across 200 diverse Great Britain catchments (1990–2010 train,
@@ -118,7 +158,7 @@
       </div>
     </article>
 
-    <!-- 03: NRCS SCS CURVE NUMBER DEMO -->
+    <!-- 04: NRCS SCS CURVE NUMBER DEMO -->
     <article id="scs-demo" class="project-card">
       <a class="card-media" href="demos/scs/index.html" aria-label="Launch NRCS SCS Curve Number Interactive Demo">
         <img src="assets/previews/scs_preview.png" alt="NRCS SCS Weighted-Q Hydrograph and CN Change Map" loading="lazy" />
@@ -128,7 +168,7 @@
         <span class="card-badge badge-live">LIVE INTERACTIVE DEMO</span>
       </a>
       <div class="card-body">
-        <div class="card-index">03 / LAND-USE CHANGE HYDROLOGY</div>
+        <div class="card-index">04 / LAND-USE CHANGE HYDROLOGY</div>
         <h2>NRCS SCS Curve Number (Weighted-Q) Runoff Simulator</h2>
         <p>
           Grid-based per-cell SCS runoff and 33-point NRCS Dimensionless Unit Hydrograph simulator across
@@ -154,7 +194,7 @@
       </div>
     </article>
 
-    <!-- 04: DEBRIS FLOW DEMO -->
+    <!-- 05: DEBRIS FLOW DEMO -->
     <article id="debris-flow" class="project-card">
       <a class="card-media" href="debris-flow.html" aria-label="Launch Dungeness Post-Fire Debris Flow Dashboard">
         <img src="assets/previews/debris_flow_preview.png" alt="Dungeness Post-Fire Debris Flow Hazard Map" loading="lazy" />
@@ -164,7 +204,7 @@
         <span class="card-badge badge-live">LIVE INTERACTIVE DEMO</span>
       </a>
       <div class="card-body">
-        <div class="card-index">04 / POST-FIRE GEOMORPHIC HAZARDS</div>
+        <div class="card-index">05 / POST-FIRE GEOMORPHIC HAZARDS</div>
         <h2>Post-Fire Debris Flow Hazard Assessment</h2>
         <p>
           Interactive debris-flow likelihood, sediment volume, and combined hazard dashboard for the
@@ -189,7 +229,7 @@
       </div>
     </article>
 
-    <!-- 05: PEATLAND RESTORATION PICTURES -->
+    <!-- 06: PEATLAND RESTORATION PICTURES -->
     <article id="peatland" class="project-card">
       <a class="card-media" href="peatland.html" aria-label="Explore Peatland Restoration OPTRAM Image Gallery">
         <img src="assets/peatland/thumbs/04_soil_moisture_change_map.jpg" alt="Peatland Restoration OPTRAM Soil Moisture Change Map" loading="lazy" />
@@ -199,7 +239,7 @@
         <span class="card-badge badge-gallery">STATIC IMAGE GALLERY</span>
       </a>
       <div class="card-body">
-        <div class="card-index">05 / SATELLITE WETLAND MONITORING</div>
+        <div class="card-index">06 / SATELLITE WETLAND MONITORING</div>
         <h2>Peatland Restoration Soil Moisture Monitoring (OPTRAM)</h2>
         <p>
           Multi-year (2018–2024) optical trapezoid (OPTRAM) remote-sensing assessment tracking surface
