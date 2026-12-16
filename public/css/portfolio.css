@@ -42,9 +42,9 @@ body {
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0 28px;
   position: relative;
   z-index: 1;
 }
@@ -174,7 +174,7 @@ body {
 
 .project-card {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 0.95fr 1.25fr;
   background: rgba(15, 23, 42, 0.86);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
@@ -385,6 +385,8 @@ body {
 
 .demo-sections-table td:first-child {
   white-space: nowrap;
+  width: 1%;
+  padding-right: 18px;
   font-weight: 700;
   color: var(--text);
 }
