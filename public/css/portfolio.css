@@ -326,6 +326,79 @@ body {
   border-radius: 6px;
 }
 
+.card-subtitle {
+  font-size: 14.5px;
+  font-style: italic;
+  color: #e2e8f0;
+  margin-top: -6px;
+}
+
+.flow-path-box {
+  padding: 10px 12px;
+  background: rgba(7, 13, 25, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.flow-path-box strong,
+.card-subhead {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.demo-sections-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: rgba(7, 13, 25, 0.48);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.demo-sections-table th,
+.demo-sections-table td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  vertical-align: top;
+}
+
+.demo-sections-table th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.demo-sections-table tr:last-child td {
+  border-bottom: none;
+}
+
+.demo-sections-table td:first-child {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.demo-sections-table td:last-child {
+  color: #cbd5e1;
+}
+
+.card-summary-line {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
 .mini-thumbs {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

@@ -73,35 +73,42 @@
 
   function liveMetricForNode(nodeId, run) {
     if (!run) return "Loading...";
+    const secs = (run.total_duration_ms / 1000).toFixed(2);
+    const toks = (run.total_input_tokens + run.total_output_tokens).toLocaleString();
+    const gbpCost = (run.estimated_cost_usd * 0.79).toFixed(6);
+    const totalGbp = (BUNDLE.summary.total_cost_usd * 0.79).toFixed(4);
     switch (nodeId) {
       case "client":
-        return `Client: ${run.client_id} (${run.user_tier}) · Basin ${run.basin_id}`;
+        return `${run.client_id} (${run.user_tier}) · Catchment ${run.basin_id}`;
       case "guardrail": {
         const g = run.guardrail;
-        return `Verdict: ${g.action} · PII: ${g.pii_findings.length} · Inj Score: ${g.injection_score}`;
+        const label = g.action === "BLOCK" ? "Blocked" : g.action === "REDACT_AND_ALLOW" ? "Masked & allowed" : "Clean";
+        return `${label} · ${g.pii_findings.length} personal details · Attack score ${g.injection_score}`;
       }
       case "cloudrun":
-        return `Duration: ${run.total_duration_ms} ms · Tokens: ${run.total_input_tokens + run.total_output_tokens} · $${run.estimated_cost_usd}`;
+        return `${secs} seconds · ${toks} tokens · £${gbpCost}`;
       case "lstm_mcp":
-        if (run.error) return `ERROR: IngestionTimeoutError (HTTP 504 after 2 retries)`;
-        if (!run.lstm_forecast) return `Skipped (short-circuited by Model Armor BLOCK)`;
-        return `Real ONNX: ${run.lstm_forecast.peak_shift_pct >= 0 ? "+" : ""}${run.lstm_forecast.peak_shift_pct}% peak in ${run.lstm_forecast.inference_ms} ms`;
+        if (run.error) return `River data feed timed out (504 after 2 retries)`;
+        if (!run.lstm_forecast) return `Skipped (request blocked by safety shield)`;
+        return `Peak flow ${run.lstm_forecast.peak_shift_pct >= 0 ? "+" : ""}${run.lstm_forecast.peak_shift_pct}% in ${run.lstm_forecast.inference_ms} ms`;
       case "cloud_trace":
-        return `LIVE Export: ${run.spans.length} OTel spans · trace ${run.trace_id.slice(0, 12)}…`;
+        return `${run.spans.length} steps timed · live in Cloud Trace`;
       case "gcs":
         if (run.bundle_result) {
-          const kb = (run.bundle_result.payload_ref.bytes_size / 1024).toFixed(1);
-          return `OFFLOADED: ${kb} KiB (>256 KiB cap) → gs://…`;
+          const kb = Math.round(run.bundle_result.payload_ref.bytes_size / 1024);
+          return `${kb} KB saved separately (over 256 KB log cap)`;
         }
-        return `Standby (payload <200 KiB; kept inline in trace)`;
+        return `Standby (small payload kept in log)`;
       case "monitoring_gmp":
-        return `Scraped /metrics · ${BUNDLE.summary.total_runs} runs · ${BUNDLE.summary.total_tokens.toLocaleString()} tokens`;
+        return `${BUNDLE.summary.total_runs} runs tracked · ${BUNDLE.summary.total_tokens.toLocaleString()} tokens`;
       case "logging_errors":
-        return `LIVE Export: ${run.logs.length} trace-linked logs${run.error ? " · 1 Error Group" : ""}`;
-      case "vertex_eval":
-        return `Composite: ${run.evaluation.composite_score}/5.0 (${run.evaluation.verdict})`;
+        return `${run.logs.length} linked logs${run.error ? " · 1 grouped error" : " · 0 errors"}`;
+      case "vertex_eval": {
+        const vLabel = run.evaluation.verdict === "PASS" ? "Pass" : "Warning";
+        return `Score ${run.evaluation.composite_score} / 5 (${vLabel})`;
+      }
       case "bigquery":
-        return `4 Clients Aggregated · Total $${BUNDLE.summary.total_cost_usd} USD`;
+        return `4 clients tracked · £${totalGbp} total cost`;
       default:
         return "";
     }
@@ -129,7 +136,7 @@
         <div class="kpi-sub">${run.spans.length} OTel spans · live GCP</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Real UK-LSTM ONNX</div>
+        <div class="kpi-label">UK-LSTM Model</div>
         <div class="kpi-val">${fc ? (fc.peak_shift_pct >= 0 ? "+" : "") + fc.peak_shift_pct + "%" : (run.error ? "504 Skip" : "Blocked")}</div>
         <div class="kpi-sub">${fc ? fc.inference_ms + " ms CPU · " + fc.basin_id : "Protected execution"}</div>
       </div>
@@ -150,8 +157,8 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Ongoing Portfolio Cost</div>
-        <div class="kpi-val" style="color:var(--gcp-green)">$0.00 / mo</div>
-        <div class="kpi-sub">6 real runs · $${s.total_cost_usd} capture</div>
+        <div class="kpi-val" style="color:var(--gcp-green)">£0 / mo</div>
+        <div class="kpi-sub">6 real runs · £${(s.total_cost_usd * 0.79).toFixed(4)} capture</div>
       </div>
     `;
   }
@@ -296,9 +303,9 @@
       el.addEventListener("mouseenter", () => {
         tt.innerHTML = `
           <strong>${esc(node.title)} — ${esc(node.subtitle)}</strong>
-          <div>${esc(node.gcpRole)}</div>
+          <div>${esc(node.hoverText || node.gcpRole)}</div>
           <div class="tt-metric">${esc(liveMetricForNode(id, run))}</div>
-          <div style="margin-top:4px;font-size:10.5px;color:#cbd5e1;">Click to inspect repo file, code snippet &amp; cost →</div>
+          <div style="margin-top:4px;font-size:10.5px;color:#cbd5e1;">Click for details →</div>
         `;
         tt.style.display = "block";
       });
@@ -326,6 +333,56 @@
     const run = getActiveRun();
     const node = window.BLUEPRINT_NODES.find((n) => n.id === SELECTED_NODE_ID) || window.BLUEPRINT_NODES[2];
     const drawer = document.getElementById("nodeDrawer");
+
+    const codeToggleHtml = `
+      <details class="code-toggle">
+        <summary>View code — ${esc(node.snippetTitle)}</summary>
+        <div class="code-block" style="margin-top:8px;">${esc(node.snippet)}</div>
+      </details>
+    `;
+
+    if (node.partsTable) {
+      const rowsHtml = node.partsTable
+        .map(([part, impact]) => `<tr><td><strong>${esc(part)}</strong></td><td>${esc(impact)}</td></tr>`)
+        .join("");
+
+      drawer.innerHTML = `
+        <div style="margin-bottom:10px;">
+          <span class="badge b-blue">${esc(node.zone.toUpperCase())}</span>
+          <h2 style="margin:6px 0 2px;">${esc(node.drawerTitle || node.title)}</h2>
+          <div class="muted" style="font-style:italic;">${esc(node.drawerSubtitle || node.subtitle)}</div>
+        </div>
+
+        <div style="padding:9px 11px;border-radius:8px;background:var(--alt);border:1px solid var(--border);margin-bottom:12px;font-size:12px;">
+          <strong>Selected run</strong><br/>
+          <span style="font-family:ui-monospace,Menlo,monospace;color:var(--gcp-blue);">${esc(liveMetricForNode(node.id, run))}</span>
+        </div>
+
+        <h3>What happens here</h3>
+        <div style="padding:8px 10px;border-radius:8px;background:var(--gcp-blue-soft);color:#174ea6;font-size:12.5px;font-weight:600;margin-bottom:12px;">
+          ${esc(node.flowPath)}
+        </div>
+
+        <table class="drawer-table" style="margin-bottom:12px;">
+          <thead><tr><th>Part</th><th>Impact line</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+
+        <h3>What gets recorded</h3>
+        <p class="muted" style="margin:0 0 4px;">${esc(node.recordedLine)}</p>
+        ${node.adkNote ? `<p class="muted" style="margin:0 0 12px;font-style:italic;">${esc(node.adkNote)}</p>` : ""}
+
+        <h3>Running cost</h3>
+        <p class="muted" style="margin:0 0 12px;">${esc(node.costNote)}</p>
+
+        <h3>For developers</h3>
+        <div class="muted" style="margin-bottom:10px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;">${esc(node.repoFile)}</div>
+
+        ${codeToggleHtml}
+      `;
+      return;
+    }
+
     drawer.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
         <div>
@@ -344,10 +401,9 @@
       <p class="muted" style="margin-top:0;">${esc(node.buildRelation)}</p>
       <div class="muted" style="margin-bottom:10px;"><strong>Repo File:</strong> <code>${esc(node.repoFile)}</code></div>
 
-      <h3>${esc(node.snippetTitle)}</h3>
-      <div class="code-block">${esc(node.snippet)}</div>
+      ${codeToggleHtml}
 
-      <h3>Cost &amp; Production Note</h3>
+      <h3 style="margin-top:12px;">Cost &amp; Production Note</h3>
       <p class="muted" style="margin:0;">${esc(node.costNote)}</p>
     `;
   }

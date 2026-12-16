@@ -367,7 +367,7 @@
         {
           "timestamp": "2026-12-11T11:38:48.113139+00:00",
           "severity": "INFO",
-          "message": "Starting HydroOps LangGraph invocation (scenario=scenario_a_happy_thames, client=env-agency-uk)",
+          "message": "Starting HydroOps LangGraph run (scenario=scenario_a_happy_thames, client=env-agency-uk)",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/ae92cf7f02f03a13765be95ff3f925d3",
@@ -450,7 +450,7 @@
         {
           "timestamp": "2026-12-11T11:38:48.938454+00:00",
           "severity": "INFO",
-          "message": "Completed invocation trace_id=ae92cf7f02f03a13765be95ff3f925d3 tokens=1328+283 cost=$0.000369",
+          "message": "Completed run trace_id=ae92cf7f02f03a13765be95ff3f925d3 tokens=1328+283 cost=$0.000369",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/ae92cf7f02f03a13765be95ff3f925d3",
@@ -818,7 +818,7 @@
         {
           "timestamp": "2026-12-11T11:38:49.049952+00:00",
           "severity": "INFO",
-          "message": "Starting HydroOps LangGraph invocation (scenario=scenario_a2_happy_trent, client=defra-flood-ops)",
+          "message": "Starting HydroOps LangGraph run (scenario=scenario_a2_happy_trent, client=defra-flood-ops)",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/83d726022b97e6c68241d050282309fb",
@@ -901,7 +901,7 @@
         {
           "timestamp": "2026-12-11T11:38:49.715663+00:00",
           "severity": "INFO",
-          "message": "Completed invocation trace_id=83d726022b97e6c68241d050282309fb tokens=1327+283 cost=$0.000369",
+          "message": "Completed run trace_id=83d726022b97e6c68241d050282309fb tokens=1327+283 cost=$0.000369",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/83d726022b97e6c68241d050282309fb",
@@ -1033,7 +1033,7 @@
         {
           "timestamp": "2026-12-11T11:38:49.802677+00:00",
           "severity": "INFO",
-          "message": "Starting HydroOps LangGraph invocation (scenario=scenario_b_guardrail_block, client=external-contractor-portal)",
+          "message": "Starting HydroOps LangGraph run (scenario=scenario_b_guardrail_block, client=external-contractor-portal)",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/259c70b8279350934bdf0262fc493a39",
@@ -1086,7 +1086,7 @@
         {
           "timestamp": "2026-12-11T11:38:50.020935+00:00",
           "severity": "INFO",
-          "message": "Completed invocation trace_id=259c70b8279350934bdf0262fc493a39 tokens=0+0 cost=$0.000100",
+          "message": "Completed run trace_id=259c70b8279350934bdf0262fc493a39 tokens=0+0 cost=$0.000100",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/259c70b8279350934bdf0262fc493a39",
@@ -1460,7 +1460,7 @@
         {
           "timestamp": "2026-12-11T11:38:50.149704+00:00",
           "severity": "INFO",
-          "message": "Starting HydroOps LangGraph invocation (scenario=scenario_b2_dlp_redact_allow, client=severn-trent-water)",
+          "message": "Starting HydroOps LangGraph run (scenario=scenario_b2_dlp_redact_allow, client=severn-trent-water)",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/3fae7751c9fd8b67224ebe341412e928",
@@ -1549,7 +1549,7 @@
         {
           "timestamp": "2026-12-11T11:38:50.763831+00:00",
           "severity": "INFO",
-          "message": "Completed invocation trace_id=3fae7751c9fd8b67224ebe341412e928 tokens=1316+283 cost=$0.000367",
+          "message": "Completed run trace_id=3fae7751c9fd8b67224ebe341412e928 tokens=1316+283 cost=$0.000367",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/3fae7751c9fd8b67224ebe341412e928",
@@ -1965,7 +1965,7 @@
         {
           "timestamp": "2026-12-11T11:38:50.889961+00:00",
           "severity": "INFO",
-          "message": "Starting HydroOps LangGraph invocation (scenario=scenario_c_gcs_offload, client=defra-flood-ops)",
+          "message": "Starting HydroOps LangGraph run (scenario=scenario_c_gcs_offload, client=defra-flood-ops)",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/172158aae5d82fd04666a8739fa864a3",
@@ -2068,7 +2068,7 @@
         {
           "timestamp": "2026-12-11T11:38:52.492141+00:00",
           "severity": "INFO",
-          "message": "Completed invocation trace_id=172158aae5d82fd04666a8739fa864a3 tokens=1889+328 cost=$0.000480",
+          "message": "Completed run trace_id=172158aae5d82fd04666a8739fa864a3 tokens=1889+328 cost=$0.000480",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/172158aae5d82fd04666a8739fa864a3",
@@ -2327,7 +2327,7 @@
         {
           "timestamp": "2026-12-11T11:38:52.658355+00:00",
           "severity": "INFO",
-          "message": "Starting HydroOps LangGraph invocation (scenario=scenario_d_error_timeout, client=env-agency-uk)",
+          "message": "Starting HydroOps LangGraph run (scenario=scenario_d_error_timeout, client=env-agency-uk)",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/05b6574ad5f350ef3a96d97bb8ae6521",
@@ -2401,7 +2401,7 @@
         {
           "timestamp": "2026-12-11T11:38:53.756516+00:00",
           "severity": "ERROR",
-          "message": "Completed invocation trace_id=05b6574ad5f350ef3a96d97bb8ae6521 tokens=969+212 cost=$0.000273",
+          "message": "Completed run trace_id=05b6574ad5f350ef3a96d97bb8ae6521 tokens=969+212 cost=$0.000273",
           "component": "agent_graph",
           "service": "hydroops-lstm-agent",
           "logging.googleapis.com/trace": "projects/adrian-cole-demo/traces/05b6574ad5f350ef3a96d97bb8ae6521",

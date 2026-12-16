@@ -57,29 +57,46 @@
       </a>
       <div class="card-body">
         <div class="card-index">01 / GOOGLE CLOUD AI AGENT OBSERVABILITY</div>
-        <h2>GCP Agent Observability Studio — OpenTelemetry GenAI, Cloud Trace, GCS Offload, Guardrails &amp; BigQuery</h2>
-        <p>
-          End-to-end production Google Cloud Observability showcase wrapping the real 332 KB UK-LSTM ONNX model
-          and hydrologic data-ingestion MCP tools inside a FastAPI + LangGraph agent instrumented with OpenTelemetry
-          GenAI semantic conventions. Explore an interactive Google Cloud Architecture Blueprint (hover &amp; click
-          every server, disk, shield &amp; pipeline) backed by 6 real multi-scenario runs exported live to
-          <code>adrian-cole-demo</code> Cloud Trace &amp; Cloud Logging.
-        </p>
-        <div class="stat-strip">
-          <div><span>Live GCP Capture</span><strong>6 Runs • 32 OTel Spans</strong></div>
-          <div><span>Real ONNX Tool</span><strong>Thames +33.5% (31 ms)</strong></div>
-          <div><span>Ongoing Hosting</span><strong>$0.00/mo (Zero Abuse)</strong></div>
+        <h2>GCP Agent Observability Studio</h2>
+        <p class="card-subtitle">See what your AI agent did, what it cost and whether it got it right.</p>
+        <div class="flow-path-box">
+          <strong>Flow path</strong>
+          Prompt → Safety checks → Agent → Model &amp; data tools → Trace &amp; logs → Monitoring → Scoring → Analytics
         </div>
-        <div class="tech-tags">
-          <span>OpenTelemetry GenAI</span>
-          <span>Cloud Trace &amp; Logging</span>
-          <span>GCS &gt;256 KiB Offload</span>
-          <span>Model Armor &amp; Cloud DLP</span>
-          <span>GMP PromQL &amp; BigQuery</span>
-          <span>Vertex AI Evaluation</span>
+        <div>
+          <span class="card-subhead">Explore the demo</span>
+          <table class="demo-sections-table">
+            <thead>
+              <tr><th>Section</th><th>Impact line</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Architecture Blueprint</td><td>The whole system shown on one map. Various interactions and scenarios</td></tr>
+              <tr><td>2. Trace Explorer</td><td>Every step with shown timing. All large payloads are stored separately.</td></tr>
+              <tr><td>3. Guardrails</td><td>Attack screening. All personal data masked.</td></tr>
+              <tr><td>4. Monitoring</td><td>Live service metrics with linked logs and grouped errors.</td></tr>
+              <tr><td>5. Evaluation &amp; Analytics</td><td>Answers are scored. With costing and speed compared.</td></tr>
+            </tbody>
+          </table>
         </div>
+        <div>
+          <span class="card-subhead">Built with</span>
+          <div class="tech-tags">
+            <span>FastAPI</span>
+            <span>LangGraph</span>
+            <span>OpenTelemetry</span>
+            <span>Cloud Trace</span>
+            <span>Cloud Logging</span>
+            <span>Cloud Storage</span>
+            <span>Model Armor</span>
+            <span>Cloud DLP</span>
+            <span>Managed Prometheus</span>
+            <span>Vertex AI</span>
+            <span>BigQuery</span>
+          </div>
+        </div>
+        <div class="card-summary-line">6 real runs shown with 32 traced steps · cost £0 hosting</div>
         <div class="card-actions">
-          <a class="btn btn-primary" href="demos/gcp-observability/index.html">Launch Interactive Blueprint →</a>
+          <a class="btn btn-primary" href="demos/gcp-observability/index.html">Explore the interactive blueprint →</a>
         </div>
       </div>
     </article>
@@ -95,28 +112,42 @@
       </a>
       <div class="card-body">
         <div class="card-index">02 / HYBRID FULL-TEXT &amp; VECTOR RAG + LoRA</div>
-        <h2>LoRAcle Studio — Full-Text &amp; Vector RAG, Smart Ingestion &amp; Local LoRA Fine-Tuning</h2>
-        <p>
-          Desktop-first AI reference studio combining SQLite FTS5 (BM25 exact keyword/formula search),
-          LanceDB vector embeddings, parent-section full-text expansion, and one-click Apple MLX LoRA
-          fine-tuning — with a top-bar toggle between 100% offline local mode (Ollama / LM Studio / MLX)
-          and Hybrid Google Gemini API mode. Explore live hybrid search, 2D PCA embeddings, and Vertex AI /
-          MLX dataset export over a 751-page European ritual plants compendium.
-        </p>
-        <div class="stat-strip">
-          <div><span>Indexed Corpus</span><strong>751 Pages • 352k Words</strong></div>
-          <div><span>Retrieval Engine</span><strong>BM25 + Vector RRF</strong></div>
-          <div><span>Fine-Tuning</span><strong>Apple MLX + Vertex JSONL</strong></div>
+        <h2>LoRAcle Studio</h2>
+        <p class="card-subtitle">Search your own documents, see where answers come from and train a local model on your own texts.</p>
+        <div class="flow-path-box">
+          <strong>Flow path</strong>
+          Documents → Text extraction → Indexing → Hybrid search → Full section view → Q&amp;A review → Export → Fine-tuning
         </div>
-        <div class="tech-tags">
-          <span>SQLite FTS5 + LanceDB</span>
-          <span>Apple MLX LoRA</span>
-          <span>Ollama &amp; Gemini API</span>
-          <span>Smart PDF/OCR Intake</span>
-          <span>Streamlit DS Lab</span>
+        <div>
+          <span class="card-subhead">Explore the demo</span>
+          <table class="demo-sections-table">
+            <thead>
+              <tr><th>Section</th><th>Impact line</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Search &amp; Reader</td><td>Exact words and meaning searched together. Full sections shown with page numbers.</td></tr>
+              <tr><td>2. Embedding Map</td><td>All passages shown on one 2D map. Top matches are highlighted.</td></tr>
+              <tr><td>3. Q&amp;A &amp; LoRA Studio</td><td>Questions and answers are reviewed. With export for model training.</td></tr>
+            </tbody>
+          </table>
         </div>
+        <div>
+          <span class="card-subhead">Built with</span>
+          <div class="tech-tags">
+            <span>SQLite FTS5</span>
+            <span>LanceDB</span>
+            <span>Apple MLX</span>
+            <span>Ollama</span>
+            <span>LM Studio</span>
+            <span>Google Gemini</span>
+            <span>Vertex AI</span>
+            <span>Streamlit</span>
+          </div>
+        </div>
+        <div class="card-summary-line">751 pages searched · 352k words · offline or hybrid mode</div>
+        <p class="card-subtitle" style="margin-top:-6px;font-size:12.5px;color:var(--muted);">Search and map run in your browser. Model training runs locally on a Mac.</p>
         <div class="card-actions">
-          <a class="btn btn-primary" href="demos/loracle/index.html">Launch Interactive Demo →</a>
+          <a class="btn btn-primary" href="demos/loracle/index.html">Explore the live demo →</a>
           <a class="btn" href="https://github.com/assortednuggets/LoRAcle-Studio" target="_blank" rel="noreferrer">View GitHub →</a>
         </div>
       </div>
@@ -133,27 +164,42 @@
       </a>
       <div class="card-body">
         <div class="card-index">03 / UK DEEP LEARNING HYDROLOGY</div>
-        <h2>UK Catchment LSTM Rainfall-Runoff Simulator (CAMELS-GB v2)</h2>
-        <p>
-          Regional NeuralHydrology CudaLSTM trained across 200 diverse Great Britain catchments (1990–2010 train,
-          2015–2022 held-out test) and exported to a 332 KB client-side ONNX model. Click any catchment on the map,
-          perturb rainfall, temperature, PET, or urbanization to run real LSTM inference in ~18 ms in your browser,
-          and overlay live DEFRA WFD Cycle 3 waterbodies and Environment Agency hydrology telemetry.
-        </p>
-        <div class="stat-strip">
-          <div><span>Basin Coverage</span><strong>200 UK Catchments</strong></div>
-          <div><span>Median Test Skill</span><strong>NSE 0.881 • r 0.949</strong></div>
-          <div><span>Browser Inference</span><strong>~18 ms (ONNX Web)</strong></div>
+        <h2>UK River Flow Simulator</h2>
+        <p class="card-subtitle">Choose a catchment then change the weather / land use to see how river flow responds.</p>
+        <div class="flow-path-box">
+          <strong>Flow path</strong>
+          Catchment → Water year → Weather &amp; land-use changes → AI model → River flow chart → Scores &amp; export
         </div>
-        <div class="tech-tags">
-          <span>NeuralHydrology LSTM</span>
-          <span>CAMELS-GB v2</span>
-          <span>ONNX Runtime Web</span>
-          <span>DEFRA WFD &amp; EA APIs</span>
-          <span>Leaflet + Chart.js</span>
+        <div>
+          <span class="card-subhead">Explore the demo</span>
+          <table class="demo-sections-table">
+            <thead>
+              <tr><th>Section</th><th>Impact line</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Catchment Map</td><td>All 200 catchments shown on one map combined with water body and live river data layers.</td></tr>
+              <tr><td>2. Water Year</td><td>Real storm and drought years available from Storm Ciara to the 2022 drought.</td></tr>
+              <tr><td>3. Scenario Sliders</td><td>Rainfall, temperature, evaporation and urban cover are adjusted. The model reruns in your browser.</td></tr>
+              <tr><td>4. Flow Chart &amp; Scores</td><td>Rainfall and river flow shown together. With model accuracy by season.</td></tr>
+              <tr><td>5. Export</td><td>Results and charts are downloaded. CSV or PNG.</td></tr>
+            </tbody>
+          </table>
         </div>
+        <div>
+          <span class="card-subhead">Built with</span>
+          <div class="tech-tags">
+            <span>NeuralHydrology LSTM</span>
+            <span>CAMELS-GB v2</span>
+            <span>ONNX Runtime Web</span>
+            <span>DEFRA and Environment Agency APIs</span>
+            <span>Leaflet</span>
+            <span>Chart.js</span>
+          </div>
+        </div>
+        <div class="card-summary-line">200 UK catchments · median test score 0.88 (NSE) · about 18 ms per run</div>
+        <p class="card-subtitle" style="margin-top:-6px;font-size:12.5px;color:var(--muted);">Trained on 1990–2010 data and tested on 2015–2022. NSE scores how closely the model matches measured flow, where 1 is a perfect match.</p>
         <div class="card-actions">
-          <a class="btn btn-primary" href="demos/uk-lstm/index.html">Launch Interactive Demo →</a>
+          <a class="btn btn-primary" href="demos/uk-lstm/index.html">Explore the live demo →</a>
         </div>
       </div>
     </article>
@@ -169,27 +215,39 @@
       </a>
       <div class="card-body">
         <div class="card-index">04 / LAND-USE CHANGE HYDROLOGY</div>
-        <h2>NRCS SCS Curve Number (Weighted-Q) Runoff Simulator</h2>
-        <p>
-          Grid-based per-cell SCS runoff and 33-point NRCS Dimensionless Unit Hydrograph simulator across
-          all 7 Dungeness River HUC12 watersheds. Click any watershed or pixel on Google Maps, toggle
-          commercial clearcut parcels, or draw your own land-use change polygon to watch soil-aware
-          Curve Numbers, peak discharge, and runoff volume update live in under 5 ms.
-        </p>
-        <div class="stat-strip">
-          <div><span>Basin Coverage</span><strong>7 HUC12s (514 km²)</strong></div>
-          <div><span>Clearcut Peak Shift</span><strong>+62% to +95% Qp</strong></div>
-          <div><span>Mass Conservation</span><strong>100.00% Exact</strong></div>
+        <h2>Land-Use Change Runoff Simulator</h2>
+        <p class="card-subtitle">Change the land cover and see how much more water reaches the river.</p>
+        <div class="flow-path-box">
+          <strong>Flow path</strong>
+          Watershed → Land-use change → Storm settings → Soil &amp; runoff calculation → River flow chart → Export
         </div>
-        <div class="tech-tags">
-          <span>Weighted-Q SCS</span>
-          <span>Google Maps</span>
-          <span>Soil-Aware HSG A–D</span>
-          <span>NRCS Type IA–III</span>
-          <span>Live Polygon Drawing</span>
+        <div>
+          <span class="card-subhead">Explore the demo</span>
+          <table class="demo-sections-table">
+            <thead>
+              <tr><th>Section</th><th>Impact line</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Map</td><td>All 7 watersheds shown on Google Maps. With soil, land cover and runoff layers.</td></tr>
+              <tr><td>2. Land-Use Changes</td><td>Clearcut areas are switched on or draw your own area on the map.</td></tr>
+              <tr><td>3. Storm Settings</td><td>Rainfall depth, storm type and ground wetness can be adjusted.</td></tr>
+              <tr><td>4. Results &amp; Export</td><td>Peak flow, runoff volume and timing are compared. CSV or PNG.</td></tr>
+            </tbody>
+          </table>
         </div>
+        <div>
+          <span class="card-subhead">Built with</span>
+          <div class="tech-tags">
+            <span>NRCS SCS Curve Number</span>
+            <span>Unit Hydrograph</span>
+            <span>NLCD land cover</span>
+            <span>Soil groups</span>
+            <span>Google Maps</span>
+          </div>
+        </div>
+        <div class="card-summary-line">7 watersheds · 514 km² · updates in under 5 ms</div>
         <div class="card-actions">
-          <a class="btn btn-primary" href="demos/scs/index.html">Launch Interactive Demo →</a>
+          <a class="btn btn-primary" href="demos/scs/index.html">Explore the live demo →</a>
         </div>
       </div>
     </article>
@@ -205,26 +263,38 @@
       </a>
       <div class="card-body">
         <div class="card-index">05 / POST-FIRE GEOMORPHIC HAZARDS</div>
-        <h2>Post-Fire Debris Flow Hazard Assessment</h2>
-        <p>
-          Interactive debris-flow likelihood, sediment volume, and combined hazard dashboard for the
-          Dungeness watershed. Explore basin-level and channel-segment hazard classifications, inspect
-          pour-point outlets, and evaluate rainfall-triggered debris-flow risk across steep Olympic
-          Peninsula terrain.
-        </p>
-        <div class="stat-strip">
-          <div><span>Peak Probability</span><strong>Up to 94.1%</strong></div>
-          <div><span>Max Sediment Vol</span><strong>27,556 m³</strong></div>
-          <div><span>Hazard Tiers</span><strong>Class 1 – 3 Mapped</strong></div>
+        <h2>Post-Fire Debris Flow Hazard Map</h2>
+        <p class="card-subtitle">See where heavy rain could trigger debris flows after a wildfire.</p>
+        <div class="flow-path-box">
+          <strong>Flow path</strong>
+          Burn area → Basins &amp; streams → Design storm → Likelihood → Sediment volume → Combined hazard
         </div>
-        <div class="tech-tags">
-          <span>Dungeness Watershed</span>
-          <span>Debris-Flow Likelihood</span>
-          <span>Sediment Volume</span>
-          <span>Interactive GIS Dashboard</span>
+        <div>
+          <span class="card-subhead">Explore the demo</span>
+          <table class="demo-sections-table">
+            <thead>
+              <tr><th>Section</th><th>Impact line</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Hazard Map</td><td>Burn area, basins, streams and outlets shown. Hover for details.</td></tr>
+              <tr><td>2. Hazard Classes</td><td>All locations are ranked low, moderate or high.</td></tr>
+              <tr><td>3. Summary Tables</td><td>Likelihood, sediment volume and area compared.</td></tr>
+            </tbody>
+          </table>
         </div>
+        <div>
+          <span class="card-subhead">Built with</span>
+          <div class="tech-tags">
+            <span>Staley (2017) likelihood</span>
+            <span>Gartner (2014) volume</span>
+            <span>Cannon (2010) combined hazard</span>
+            <span>Google Maps</span>
+          </div>
+        </div>
+        <div class="card-summary-line">634 stream segments · 180 basins · 15 high-hazard segments</div>
+        <p class="card-subtitle" style="margin-top:-6px;font-size:12.5px;color:var(--muted);">Based on one design storm: 24 mm/hr over 15 minutes.</p>
         <div class="card-actions">
-          <a class="btn btn-primary" href="debris-flow.html">Launch Interactive Demo →</a>
+          <a class="btn btn-primary" href="debris-flow.html">Explore the hazard map →</a>
         </div>
       </div>
     </article>
@@ -240,17 +310,23 @@
       </a>
       <div class="card-body">
         <div class="card-index">06 / SATELLITE WETLAND MONITORING</div>
-        <h2>Peatland Restoration Soil Moisture Monitoring (OPTRAM)</h2>
-        <p>
-          Multi-year (2018–2024) optical trapezoid (OPTRAM) remote-sensing assessment tracking surface
-          soil moisture recovery across peatland restoration zones. Includes calibrated trapezoid models,
-          satellite-vs-moisture progression grids, spatial change maps, and summer zoomed time-series
-          diagnostics across 79 Sentinel-2 scenes.
-        </p>
-        <div class="stat-strip">
-          <div><span>Monitoring Span</span><strong>2018 – 2024 (7 yrs)</strong></div>
-          <div><span>Satellite Scenes</span><strong>79 Sentinel-2</strong></div>
-          <div><span>Visual Outputs</span><strong>9 High-Res Maps</strong></div>
+        <h2>Peatland Soil Moisture Monitoring</h2>
+        <p class="card-subtitle">Satellite images show how peatland moisture changes during restoration.</p>
+        <div class="flow-path-box">
+          <strong>Flow path</strong>
+          Satellite images → Moisture model → Yearly maps → Change maps → Summer trends
+        </div>
+        <div>
+          <span class="card-subhead">Explore the demo</span>
+          <table class="demo-sections-table">
+            <thead>
+              <tr><th>Section</th><th>Impact line</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Full Site</td><td>Model calibration and multi-year moisture maps shown.</td></tr>
+              <tr><td>2. Summer Zoom</td><td>Restoration zones are shown, with summer trends.</td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="mini-thumbs">
           <a href="peatland.html#img-0" title="OPTRAM Trapezoid Model"><img src="assets/peatland/thumbs/01_trapezoid_model_corrected.jpg" alt="Trapezoid Model" loading="lazy" /></a>
@@ -259,14 +335,16 @@
           <a href="peatland.html#img-4" title="Corrected Time Series"><img src="assets/peatland/thumbs/05_corrected_time_series.jpg" alt="Time Series" loading="lazy" /></a>
           <a href="peatland.html#img-7" title="Summer Zoomed Change Map"><img src="assets/peatland/thumbs/sz_03_summer_zoomed_change_map.jpg" alt="Summer Change Map" loading="lazy" /></a>
         </div>
-        <div class="tech-tags">
-          <span>Sentinel-2 OPTRAM</span>
-          <span>rOPTRAM</span>
-          <span>Peatland Hydrology</span>
-          <span>Soil Moisture Change</span>
+        <div>
+          <span class="card-subhead">Built with</span>
+          <div class="tech-tags">
+            <span>Sentinel-2</span>
+            <span>OPTRAM (rOPTRAM)</span>
+          </div>
         </div>
+        <div class="card-summary-line">2018–2024 · 79 satellite scenes · 9 maps</div>
         <div class="card-actions">
-          <a class="btn btn-primary" href="peatland.html">Open Image Gallery →</a>
+          <a class="btn btn-primary" href="peatland.html">View the image gallery →</a>
         </div>
       </div>
     </article>
