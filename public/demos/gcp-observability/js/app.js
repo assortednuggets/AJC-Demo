@@ -350,7 +350,7 @@
         <div style="margin-bottom:10px;">
           <span class="badge b-blue">${esc(node.zone.toUpperCase())}</span>
           <h2 style="margin:6px 0 2px;">${esc(node.drawerTitle || node.title)}</h2>
-          <div class="muted" style="font-style:italic;">${esc(node.drawerSubtitle || node.subtitle)}</div>
+          <div class="muted">${esc(node.drawerSubtitle || node.subtitle)}</div>
         </div>
 
         <div style="padding:9px 11px;border-radius:8px;background:var(--alt);border:1px solid var(--border);margin-bottom:12px;font-size:12px;">
@@ -370,7 +370,7 @@
 
         <h3>What gets recorded</h3>
         <p class="muted" style="margin:0 0 4px;">${esc(node.recordedLine)}</p>
-        ${node.adkNote ? `<p class="muted" style="margin:0 0 12px;font-style:italic;">${esc(node.adkNote)}</p>` : ""}
+        ${node.adkNote ? `<p class="muted" style="margin:0 0 12px;">${esc(node.adkNote)}</p>` : ""}
 
         <h3>Running cost</h3>
         <p class="muted" style="margin:0 0 12px;">${esc(node.costNote)}</p>
